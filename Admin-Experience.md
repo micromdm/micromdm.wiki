@@ -1,4 +1,4 @@
-_From Yoann Gini: for now this is just a bunch of ideas I got and hope to see one day in a perfect MDM, for non reader just looking what this project is, don't take the following as a bill of functionalities. It's just brainstorming on ideal admin UX_
+For now this is just a bunch of ideas, if you just looking what this project is, don't take the following as a bill of functionalities. It's just brainstorming on ideal admin UX_
 
 # MDM and the Admin Experience
 
