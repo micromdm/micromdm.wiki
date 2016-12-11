@@ -35,10 +35,11 @@ Then, deployment filter must be added. Filters must be regex compatible with cre
 * users, group of users, group of users with subgroups
 * devices, group of devices, group of devices with subgroups
 * pattern matching on users and devices information fields (custom tags included)
+* LDAP directory branch
 
 Using the LDAP filter syntax could be a really good idea.
 
-Everything related to users must support every LDAP feature with no exception. Every single setup is different. And every single setup will use LDAP for user backend. And every single LDAP in this world is managed by human with different cultures and points of view. 
+Everything related to users info must support every LDAP feature with no exception. Every single setup is different. And every single setup will use LDAP for user backend. And every single LDAP in this world is managed by human with different cultures and points of view. 
 
 So LDAP filter must not be limited. Attributes available must be extracted from the LDAP schema (specifying all supported classes for a user or a user group can be set during the initial configuration).
 
@@ -145,6 +146,7 @@ If we take the Dock position on the screen, preference will be in this order:
 2. group settings (closer in terms of the group inheritence is better)
 3. device
 4. group devices (closer in terms of the group inheritence is better)
+5. directory branch (closer is better)
 
 If payload is conflicting (same original target, no the same group tree branch, etc.), merge precedence is used to remove one of it.
 
