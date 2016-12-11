@@ -1,8 +1,6 @@
 _For now this is just a bunch of ideas, if you just looking what this project is, don't take the following as a bill of functionalities. It's just brainstorming on ideal admin UX_
 
-# MDM and the Admin Experience
-
-## Global MDM Behavior
+# Global MDM Behavior
 
 Currents MDM all works the same: it offers a direct access to supported Payload and offer a more or less smart way to target the user.
 
@@ -22,9 +20,9 @@ For example, Profile Manager denies pushing a VPN settings when no value has bee
 
 In resumé, the MDM must be smart enough to help beginners to set things up, and smart enough to recognize when someone is more skilled.
 
-## Targets
+# Targets
 
-### Target selection
+## Target selection
 
 In all the ways offered to the admin to create a configuration profile, the target selection must be the same.
 
@@ -45,7 +43,7 @@ So LDAP filter must not be limited. Attributes available must be extracted from 
 
 When admin inspects an item in the MDM (user, device, group…), the system must reflect current applied settings directly. Value must be presented as read only and payload variables must be replaced by real values if possible at current scope.
 
-### Target exclusion
+## Target exclusion
 
 In some scenario, admin might want to exclude some users and computers from existing profiles.
 
@@ -63,9 +61,9 @@ Looking at configuration profile, admin must be able to edit the payload, target
 
 Exclusion can act for users, devices and groups.
 
-## Configuration Profiles
+# Configuration Profiles
 
-### Scope for Configuration Profiles
+## Scope for Configuration Profiles
 
 Configuration Profiles have targets like seen previously. Targets define for whom or what the configuration is applied.
 
@@ -75,19 +73,19 @@ For example, admin would like to deploy VPN settings (system level) for all comp
 
 Another example, admin might want to deploy a specific restriction (at the system level) when IT team are logged in (user check-in extension protocol).
 
-### Removal Condition
+## Removal Condition
 
 In addition to basic removal condition supported by Apple, MDM should be able to remove the configuration based on custom workflow.
 
 With the same example as before, admin would like to keep VPN settings when VIP user logout (to avoid losing settings when users is offsite) and remove all custom IT settings when management task is done.
 
-### Raw Configuration Profiles
+## Raw Configuration Profiles
 
 For expert users, raw configuration profiles like we know today must be available. Simply display all settings possible according to the selected scope and let the admin do whatever needed.
 
 As said before, alter when something uncommon is done (regarding the Apple doc) or unlikely to work (according to word of mouth) but don't deny anything in this mode.
 
-### Assisted Configuration Profiles
+## Assisted Configuration Profiles
 
 Most MDM admin will have many things to handle. MDM is just a part of their job. Assisted Configuration Profile is needed to simplify their work.
 
@@ -101,7 +99,7 @@ Another example is when we want restriction applied at the same time as a e-mail
 
 Assisted Configuration Profile can also help to manage restriction in terms of unitary feature access. For example, iCloud Storage and online store are forbidden. That's all the admin want to know. State for other settings in the same payload must be handled according to the default system behavior when it's not managed.
 
-### Cross references
+## Cross references
 
 Configuration Profile must be able to reference items from other profile. This will include a depenedence that must be managed. 
 
@@ -111,9 +109,9 @@ Then, computer cert might be used for 802.1X at login window, user one after log
 
 This imply pre-check to identify targeted items who aren't also targeted by the referenced profile.
 
-### Override management
+## Override management
 
-##### Override alert
+#### Override alert
 
 When configuration is saved, MDM must run a global pre-check on all items targeted by the new profile. Pre-check must also be triggered when MDM actually push new content to the device.
 
@@ -121,7 +119,7 @@ Conflicting items must be identified and reported to the admin. Basic conflict d
 
 Even if not perfect this can be improved in the future in a smarter way.
 
-#### Manual override
+### Manual override
 
 Configuration Profile has multiple targets. And as seen in target management part, when admin look at targeted items, configuration profile must be shown with details.
 
@@ -129,11 +127,11 @@ Useful features needed here is to allow override on a subtarget directly (group 
 
 Simple examples. Restrictions are deployed for everyone in the company, it's a mass scenario. But for some VIP users we want the exact same restrictions except that we will allow access to the App Store.
 
-#### Automatic Merge for Assisted Configuration Profiles
+### Automatic Merge for Assisted Configuration Profiles
 
 When using Assisted Configuration Profiles, admin might deny App Store for everyone and enforce Firewall for some. Since this belongs to the same payload, the MDM must handle the merge by itself.
 
-#### Automatic override
+### Automatic override
 
 All profiles (assisted and raw) must have a override settings with the following kinds of values:
 * must be installed
