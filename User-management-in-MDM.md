@@ -45,6 +45,22 @@ DS integration should be done with an open API allowing simple extension in the 
 
 Apple Directory Service implementation is a really good source of inspiration for this.
 
+## Custom attributes
+
+Custom attributes for users and groups are mandatory. Even if we think username, e-mail and groups can be enough, some case will require custom info coming from the directory service. For example, school might want to load username, e-mail, first name, last name, but also student number in classroom. Company might want a field to indicate if user is employee, contractor, provider, etc.
+
+So, user and group global settings must allow the user to extend basics field with custom mapping.
+
+## Multiple directory service
+
+It's not needed for most scenario. But an interesting feature could be to support multiple DS since work it's almost done (to support DS + ASM).
+
+Infinite number of DS is useful to allow augmented records when original directory service don't have all infos.
+
+It's also useful in case of DS migration. This will allow IT to map current user records from old DS to the new one without loosing anything.
+
+This feature is clearly not mandatory and will be used by really few people. But nice to have and keep in mind during development even if not implemented.
+
 # How do I know who is where?
 
 In BYOD scenario or DEP with personalized devices, the username linked to the device is provided as enrollment, so the user record must have a list of permanent device associations.
@@ -52,3 +68,9 @@ In BYOD scenario or DEP with personalized devices, the username linked to the de
 For shared devices, it's different. MDM protocol has two specific extensions, one for shared iOS devices and one for network users on macOS. Both extension does the same kind of task with different user ID: it allows the device to do a specific check-in with new push token when the user log in. So the MDM can now push user-specific payloads on this new push target. 
 
 The system takes care for the MDM to associate new info to the right user profile and not mix it with others.
+
+# Smart groups
+
+MDM workflow can of course be assigned to a user or a group. But it might also need to be assigned to a search. So smart groups are needed.
+
+For example, IT might want to push VPN profile to all users with apple-keyword LDAP field set to VPN value.
