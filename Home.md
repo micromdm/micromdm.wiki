@@ -1,5 +1,6 @@
-## Known issues with MDM
+# Known issues with MDM
 
+## storedownloadd
 * `storedownloadd` queue gets stuck after an unsuccessful download and the process must be restarted for future downloads to work.
 ```
 /var/log/commerce.log message when  storedownloadd is hanged:
@@ -7,6 +8,8 @@ May 21 17:13:40 admins-Mac storedownloadd[532]: DownloadManifest: removePurgeabl
 May 21 17:13:40 admins-Mac storedownloadd[532]: DownloadQueue: Could not add download
 May 21 17:13:40 admins-Mac storedownloadd[532]: DownloadQueue: Will start any ready downloads anyways.
 ```
+
+# DEP & MDM Testing + Troubleshooting
 
 ## Force DEP check in
 
