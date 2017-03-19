@@ -8,6 +8,10 @@ May 21 17:13:40 admins-Mac storedownloadd[532]: DownloadManifest: removePurgeabl
 May 21 17:13:40 admins-Mac storedownloadd[532]: DownloadQueue: Could not add download
 May 21 17:13:40 admins-Mac storedownloadd[532]: DownloadQueue: Will start any ready downloads anyways.
 ```
+## Only one local user can be MDM enabled at a time
+
+* https://developer.apple.com/library/content/documentation/Miscellaneous/Reference/MobileDeviceManagementProtocolRef/3-MDM_Protocol/MDM_Protocol.html
+* Jamf-specific info isn't necessarily relevant, but helps illustrate issue: https://www.jamf.com/jamf-nation/articles/372/enabling-mdm-for-local-user-accounts
 
 # DEP & MDM Testing + Troubleshooting
 
