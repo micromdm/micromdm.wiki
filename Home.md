@@ -41,3 +41,6 @@ Logs of interest:
     sudo rm /Library/Keychains/apsd.keychain
     # Reboot the machine. It should bring you back to setup assistant
     # where you can re-enroll using DEP.
+
+## Run Setup Assistant as an app in regular user space
+    sudo /System/Library/CoreServices/Setup\ Assistant.app/Contents/MacOS/Setup\ Assistant -MBDebug
