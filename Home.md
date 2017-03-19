@@ -1,4 +1,4 @@
-Known issues with MDM
+## Known issues with MDM
 
 * `storedownloadd` queue gets stuck after an unsuccessful download and the process must be restarted for future downloads to work.
 ```
@@ -8,4 +8,30 @@ May 21 17:13:40 admins-Mac storedownloadd[532]: DownloadQueue: Could not add dow
 May 21 17:13:40 admins-Mac storedownloadd[532]: DownloadQueue: Will start any ready downloads anyways.
 ```
 
+## DEP & MDM Debug Logging
 
+Enable MDM debug logging
+
+For macOS 10.12, use this configuration profile: https://gist.github.com/opragel/2b9c518f9a27dce787ed45da832708e2
+
+For OS X 10.11 and below, use the following commands to enable MDM debug logging:
+
+    sudo defaults write /Library/Preferences/com.apple.MCXDebug debugOutput -2
+    sudo defaults write /Library/Preferences/com.apple.MCXDebug collateLogs 1
+    sudo touch /var/db/MDM_EnableDebug
+
+Logs of interest:
+
+    /Library/Logs/ManagedClient/ManagedClient.log
+    /var/log/commerce.log
+
+## Re-enroll a DEP macOS/OS X device without having to wipe the device
+
+    # Remove indicator that setup assistant has already run
+    sudo rm /var/db/.AppleSetupDone
+    # Clear all configuration profiles off machine (not entirely clean)
+    sudo rm -rf /var/db/ConfigurationProfiles/
+    # Remove Apple Push Notification service daemon keychain
+    sudo rm /Library/Keychains/apsd.keychain
+    # Reboot the machine. It should bring you back to setup assistant
+    # where you can re-enroll using DEP.
