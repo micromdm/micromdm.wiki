@@ -25,7 +25,7 @@ Logs of interest:
     /Library/Logs/ManagedClient/ManagedClient.log
     /var/log/commerce.log
 
-## Re-enroll a DEP macOS/OS X device without having to wipe the device
+## Re-enroll a DEP Mac without having to wipe the device
 
     # Remove indicator that setup assistant has already run
     sudo rm /var/db/.AppleSetupDone
