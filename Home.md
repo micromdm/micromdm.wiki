@@ -8,6 +8,12 @@ May 21 17:13:40 admins-Mac storedownloadd[532]: DownloadQueue: Could not add dow
 May 21 17:13:40 admins-Mac storedownloadd[532]: DownloadQueue: Will start any ready downloads anyways.
 ```
 
+## Force DEP check in
+
+This command will force a machine to check up on its DEP configuration record, display the contents of its assigned activation record, and prompt enrolling in MDM if the machine currently isn't. 
+
+    sudo /usr/libexec/mdmclient dep nag
+
 ## DEP & MDM Debug Logging
 
 Enable MDM debug logging
