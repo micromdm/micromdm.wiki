@@ -1,0 +1,82 @@
+# Introduction
+
+This guide is a Quickstart tutorial for getting up and running with MicroMDM. 
+The steps in this guide are intended to get you up and running as quick as possible, and therefore will not necessarily match the steps required to set up a long running instance. 
+
+# Getting Help
+
+The best place to get help is the `#micromdm` channel on the MacAdmins Slack. [[invite link](https://macadmins.herokuapp.com/)]
+
+# Getting an MDM Push Certificate
+
+An MDM is pretty useless without an MDM Certificate. 
+Depending on your setup, this can be a long process. 
+The full process for obtaining an APNS certificate is documented in a [blog post](http://enterprisemac.bruienne.com/2015/06/06/mdm-azing-setting-up-your-own-mdm-server/) by Pepjin Bruienne. 
+
+Meanwhile, there are two other ways to obtain a certificate that might prove to be more expedient if you're looking to test and/or contribute to MicroMDM. 
+
+a) If you already have the ServerApp with Device Management enabled, you can export the APNS certificate from Keychain Access. The certificate looks like `APSP:uuid` and has a UserID of `com.apple.mgmt.XServer:uuid`. Do **NOT** use this certificate for anything other than testing or development. You will not be able to renew it when it expires. 
+
+b) Jesse Peterson set up an MDM certificate service [here](https://mdmcert.download/). You can register and then download the certificate with the [`certhelper`](https://github.com/micromdm/tools/releases/tag/v1.2.0) binary. 
+
+# Up and Running with MicroMDM
+
+1) Download the latest [binary](https://github.com/micromdm/micromdm/releases/latest) from the Releases page and copy it somewhere in your PATH. (usr/local/bin) for example. 
+2) Run the binary
+```
+sudo micromdm serve \
+  -apns-cert /path/to/mdm_push_cert.p12 \
+  -apns-password=password_for_p12 \
+  -server-url=https://my-server-url
+```
+
+If the server URL is a internet routable address, micromdm will automatically bind to ports `443` and `80` and download a certificate from Let's Encrypt. 
+If you're running behind a firewall or don't want to bind with the default ports, you can pass a few extra flags. 
+
+See `micromdm serve -h` for a full list of options for the `serve` command. 
+
+If everything went well, the binary should be running. You can go to `https://your-server-url/mdm/enroll` which will download an enrollment profile for your Mac. 
+
+# Connecting to DEP
+
+Got a DEP account? You can set up a virtual server for MicroMDM and sync your devices: 
+https://github.com/micromdm/micromdm/wiki/Connect-MicroMDM-with-DEP
+
+Once you're connected to DEP and can sync devices, you can assign a profile to them:
+
+Sample profile.json. Note the list of serial numbers to assign the profile to. 
+```
+{
+   "profile_name": "Test Profile",
+   "url":"https://dev.micromdm.io/mdm/enroll",
+   "await_device_configured":false,
+   "is_mdm_removable":true,
+   "department": "IT Department",
+   "org_magic": "913FABBB-0032-4E13-9966-D6BBAC900331",
+   "support_phone_number": "1-555-555-5555",
+   "support_email_address": "org-email@example.com",
+   "skip_setup_items": [ "Registration", "AppleID", "TOS"],
+   "devices": ["SERIAL1","SERIAL2"]
+}
+```
+
+Assign the profile:
+```
+sudo micromdm apply dep-profile -f /tmp/profile.json
+updated profile CDACFE6013F926F5
+
+micromdm get dep profile -uuid=CDACFE6013F926F5
+{
+  "profile_name": "Test Profile",
+  "url": "https://mdm.acmeinc.com/getconfig",
+  "is_mdm_removable": true,
+  "support_phone_number": "1-555-555-5555",
+  "support_email_address": "org-email@example.com",
+  "org_magic": "913FABBB-0032-4E13-9966-D6BBAC900331",
+  "skip_setup_items": [
+    "Registration",
+    "AppleID",
+    "TOS"
+  ]
+}
+```
