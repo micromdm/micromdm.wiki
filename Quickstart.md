@@ -106,7 +106,7 @@ The profile paths can be anywhere on the computer where micromdm is running.
 
 MicroMDM supports a custom commands API that you can use to queue commands. 
 To do so, send a JSON command as a POST request to `/v1/commands`.
-The API supports the vast majority of MDM commands specified in the MDM protocol reference, but the API still needs full documentation (Issue [#78](https://github.com/micromdm/micromdm/issues/78). 
+The API supports the vast majority of MDM commands specified in the MDM protocol reference, but the API still needs full documentation (See Issue [#78](https://github.com/micromdm/micromdm/issues/78)). 
 ```
 POST /v1/commands
 {
@@ -116,3 +116,15 @@ POST /v1/commands
     "management_flags" : 1
 }
 ```
+
+For both scheduling a command and sending a push notification, you will need to know the device's UDID. 
+The simplest way to do that is to run 
+```
+sudo micromdm dev -describe SERIAL
+```
+which will print some details about a device, including the UDID. 
+
+## Sending a Push notification to the device. 
+
+The simplest way to issue a push notification and force the device to check in is a `GET` request to `/push/DEVICE-UDID-HERE`. 
+Example: `https://dev.micromdm.io/push/FA01680E-98CA-5557-8F59-7716ECFEE964`
