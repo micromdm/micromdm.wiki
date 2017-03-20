@@ -102,4 +102,17 @@ The manifests can be generated with the [appmanifest utility](https://github.com
 Both the manifest and pkg file that the manifest points to must be downloadable from a public URL. You can put them on S3 or any other fileserver. MicroMDM also supports serving a repository of files with the `-filerepo /path/to/folder` flag of the `serve` command.  
 The profile paths can be anywhere on the computer where micromdm is running. 
  
+# Commands and Push API.
 
+MicroMDM supports a custom commands API that you can use to queue commands. 
+To do so, send a JSON command as a POST request to `/v1/commands`.
+The API supports the vast majority of MDM commands specified in the MDM protocol reference, but the API still needs full documentation (Issue [#78](https://github.com/micromdm/micromdm/issues/78). 
+```
+POST /v1/commands
+{
+    "request_type": "InstallApplication",
+    "udid" : "184012D9-753A-5DFC-8149-5C9AF257629F",
+    "manifest_url" : "https://mdm.example.com/repo/manifests/munkitools-2.5.1.2637.plist",
+    "management_flags" : 1
+}
+```
