@@ -127,4 +127,5 @@ which will print some details about a device, including the UDID.
 ## Sending a Push notification to the device. 
 
 The simplest way to issue a push notification and force the device to check in is a `GET` request to `/push/DEVICE-UDID-HERE`. 
+
 Example: `https://dev.micromdm.io/push/FA01680E-98CA-5557-8F59-7716ECFEE964`
