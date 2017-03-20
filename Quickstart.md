@@ -38,6 +38,7 @@ See `micromdm serve -h` for a full list of options for the `serve` command.
 If everything went well, the binary should be running. You can go to `https://your-server-url/mdm/enroll` which will download an enrollment profile for your Mac. 
 
 # Connecting to DEP
+Note: Bootstrapping management tools like Munki is probably the reason most of us want an MDM right now, but DEP is not necessary for MicroMDM to work. You can skip to the "Profiles and Applications Section" if you don't have a DEP account. 
 
 Got a DEP account? You can set up a virtual server for MicroMDM and sync your devices: 
 https://github.com/micromdm/micromdm/wiki/Connect-MicroMDM-with-DEP
@@ -80,3 +81,25 @@ micromdm get dep profile -uuid=CDACFE6013F926F5
   ]
 }
 ```
+
+# Profiles and Applications
+DEP enrollment is cool and all, but we want to be able to enforce some kind of configuration when a new device enrolls. The easiest way to do that is with a Blueprint. We're working on making blueprints configurable for each device, but for now this blueprint is global - it applies to every device enrolled. 
+
+## Blueprint
+A blueprint is a JSON file which contains a list of Application Manifest URLs and Profile payloads. 
+The blueprint _must_ be at this path: `/etc/micromdm/blueprint.json`. 
+
+The blueprint JSON file contains just two keys. Here's an example below:
+```
+{
+    "install_profile_mobileconfig_paths": ["/tmp/debug.mobileconfig"],
+    "install_application_manifest_urls": ["https://dev.micromdm.io/repo/munkitools-2.8.2.2855.plist"]
+}
+```
+
+The manifests can be generated with the [appmanifest utility](https://github.com/micromdm/tools#appmanifest) [download link](https://github.com/micromdm/tools/releases/download/v1.2.0/appmanifest)
+
+Both the manifest and pkg file that the manifest points to must be downloadable from a public URL. You can put them on S3 or any other fileserver. MicroMDM also supports serving a repository of files with the `-filerepo /path/to/folder` flag of the `serve` command.  
+The profile paths can be anywhere on the computer where micromdm is running. 
+ 
+
