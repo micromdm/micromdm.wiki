@@ -8,6 +8,11 @@ _Note_, for local testing, you might want to add the hostname to your hosts file
 sudo echo "127.0.0.1 mdm.acme.co" >> /etc/hosts
 ```
 
+or for macOS:
+```
+sudo sh -c 'echo "127.0.0.1 mdm.acme.co\n" >> /etc/hosts'
+```
+
 ```
 openssl genrsa -out server.key 2048
 openssl rsa -in server.key -out server.key
