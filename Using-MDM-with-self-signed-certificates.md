@@ -13,6 +13,7 @@ or for macOS:
 sudo sh -c 'echo "127.0.0.1 mdm.acme.co\n" >> /etc/hosts'
 ```
 
+Then generate your self-signed cert (for now you must do this yourself):
 ```
 openssl genrsa -out server.key 2048
 openssl rsa -in server.key -out server.key
