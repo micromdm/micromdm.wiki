@@ -1,6 +1,5 @@
 # Contributing
-
-A placeholder for contributing documentation
+For now, reference the contributing [README](https://github.com/micromdm/micromdm/blob/master/CONTRIBUTING.md).
 
 # Troubleshooting
 This section will assist in troubleshooting issues that arise with your environment or Go tooling in the course of building micromdm.
@@ -19,4 +18,4 @@ $ go build
 ./serve.go:340: undefined: tls.TLS_ECDHE_RSA_WITH_CHACHA20_POLY1305
 ```
 
-**FIX:** Install Go `1.8` from https://golang.org/dl/
+**FIX:** Install Go `1.8` from the [Go downloads page](https://golang.org/dl/).
