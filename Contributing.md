@@ -26,14 +26,16 @@ MicroMDM uses protobufs, or [protocol buffers](https://developers.google.com/pro
 
 Perhaps the easiest way to get these tools on a Mac is to have [Homebrew](https://brew.sh/) install the dependencies for you, then build protobuf from source:
 
+Install proto3 from source:
 ```
-# Install proto3 from source
-#  brew install autoconf automake libtool
-#  git clone https://github.com/google/protobuf && cd protobuf
-#  ./autogen.sh && ./configure && make && make install
-#
-# Update protoc Go bindings via
-#  go get -u github.com/golang/protobuf/{proto,protoc-gen-go}
+brew install autoconf automake libtool
+git clone https://github.com/google/protobuf && cd protobuf
+./autogen.sh && ./configure && make && make install
+```
+
+Update protoc Go bindings via:
+```
+go get -u github.com/golang/protobuf/{proto,protoc-gen-go}
 ```
 
 (Above borrowed from [go-kit](https://raw.githubusercontent.com/go-kit/kit/master/examples/addsvc/pb/compile.sh))
