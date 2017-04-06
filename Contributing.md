@@ -19,3 +19,23 @@ $ go build
 ```
 
 **FIX:** Install Go `1.8` from the [Go downloads page](https://golang.org/dl/).
+
+### protobuf development
+
+MicroMDM uses protobufs, or [protocol buffers](https://developers.google.com/protocol-buffers/) for a number of internal communication channels. To be able to work with them you need both the `protoc` binary and the protobuf go packages and binaries.
+
+Perhaps the easiest way to get these tools on a Mac is to have [Homebrew](https://brew.sh/) install the dependencies for you, then build protobuf from source:
+
+```
+# Install proto3 from source
+#  brew install autoconf automake libtool
+#  git clone https://github.com/google/protobuf && cd protobuf
+#  ./autogen.sh && ./configure && make && make install
+#
+# Update protoc Go bindings via
+#  go get -u github.com/golang/protobuf/{proto,protoc-gen-go}
+```
+
+(Above borrowed from [go-kit](https://raw.githubusercontent.com/go-kit/kit/master/examples/addsvc/pb/compile.sh))
+
+Once the tools are installed then you use the `go generate` command in the directory with the `*.proto` files (which should subsequently (re-)generate the `*.pb.go` files).
