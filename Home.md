@@ -1,1 +1,3 @@
-See the sidedebar for relevant content. 
+Welcome! 
+
+Check the sidebar for relevant content. 
