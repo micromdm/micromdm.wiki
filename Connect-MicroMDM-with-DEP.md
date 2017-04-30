@@ -1,5 +1,7 @@
 To connect MicroMDM with DEP, you'll need to create a new virtual server in the DEP portal, and import the necessary credentials to micromdm:
 
+## Get public key
+
 First, extract the public key which you will need to upload when creating a new virtual server:
 
 ```
@@ -11,7 +13,11 @@ Wrote DEP public key to: /tmp/DEP_Public_key.pem
 
 This assumes you've already configured your mdmctl client to talk to the micromdm server.
 
+## Create server in DEP portal and get P7M file
+
 Next, Go to the DEP portal and create a "MDM Server" (as its called in the DEP poral) record. You will be prompted to upload the public key. Once you successfully create the server, you'll be offered a new download - a file ending `.p7m`. This files contains the encrypted DEP tokens.
+
+## Upload P7M file in micromdm
 
 Next, You'll have to import the downloaded `p7m` file somewhere that MicroMDM can access. 
 
@@ -28,8 +34,7 @@ ConsumerKey                               AccessTokenExpiry
 CK_4e84a1be9638d4bce37443ff2dad55abcacb…  2018-04-22 07:54:12 +0000 UTC
 ```
 
-
-# Exporting JSON token. 
+## Exporting JSON token. 
 
 If you need to interact with DEP directly, there is an option to export the OAUTH token used by the server:
 ```
@@ -40,7 +45,7 @@ CK_4e84a1be9638d4bce37443ff2dad55abcacb…  2018-04-22 07:54:12 +0000 UTC
 Wrote DEP token JSON to: /path/to/stoken.json
 ```
 
-#### Other resources
+## Other resources
 
 The DEP API is documented by Apple [here](https://developer.apple.com/library/content/documentation/Miscellaneous/Reference/MobileDeviceManagementProtocolRef/4-Profile_Management/ProfileManagement.html#//apple_ref/doc/uid/TP40017387-CH7-SW68) and there are several DEP libraries: 
 
