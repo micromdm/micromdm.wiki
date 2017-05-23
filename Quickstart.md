@@ -10,8 +10,9 @@ The best place to get help is the `#micromdm` channel on the MacAdmins Slack. [[
 # Getting an MDM Push Certificate
 
 An MDM is pretty useless without an MDM Certificate. 
-Depending on your setup, this can be a long process. 
-The full process for obtaining an APNS certificate is documented in a [blog post](http://enterprisemac.bruienne.com/2015/06/06/mdm-azing-setting-up-your-own-mdm-server/) by Pepjin Bruienne. 
+Depending on your setup, this can be a long process.
+For an overview of getting an MDM push certificate (and all other MDM-related certificates) see this [blog post](https://micromdm.io/blog/certificates/).
+The full process for obtaining an APNs vendor certificate is documented in a [blog post](http://enterprisemac.bruienne.com/2015/06/06/mdm-azing-setting-up-your-own-mdm-server/) by Pepjin Bruienne. 
 
 Meanwhile, there are two other ways to obtain a certificate that might prove to be more expedient if you're looking to test and/or contribute to MicroMDM. 
 
