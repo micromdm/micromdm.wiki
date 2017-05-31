@@ -3,6 +3,9 @@ This page has links to project, blog posts and other media related to open sourc
 ## Media
 
 ### Blog Posts
+
+* Official [micromdm.io blog](http://micromdm.io/blog/)
+
 * [MDM-azing - setting up your own MDM server](http://enterprisemac.bruienne.com/2015/06/06/mdm-azing-setting-up-your-own-mdm-server/)
 * [Installing OS X PKGs using an MDM service](http://enterprisemac.bruienne.com/2015/11/17/installing-os-x-pkgs-using-an-mdm-service/)
 * [MDM from scratch](https://groob.io/posts/mdm-experiments/)
