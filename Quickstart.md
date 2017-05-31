@@ -1,29 +1,30 @@
 # Introduction
 
 This guide is a Quickstart tutorial for getting up and running with MicroMDM. 
-The steps in this guide are intended to get you up and running as quick as possible, and therefore will not necessarily match the steps required to set up a long running instance. 
+The steps in this guide are intended to get you up and running as quick as possible, and therefore will not necessarily match the steps required to set up a long running production instance. 
 
 # Getting Help
 
-The best place to get help is the `#micromdm` channel on the MacAdmins Slack. [[invite link](https://macadmins.herokuapp.com/)]
+The best place to get help is the `#micromdm` channel on the MacAdmins Slack team. Join us there by getting an [invitation here](https://macadmins.herokuapp.com/).
 
 # Getting an MDM Push Certificate
 
-An MDM is pretty useless without an MDM Certificate. 
+An MDM is pretty much useless without an MDM Push Certificate. 
 Depending on your setup, this can be a long process.
-For an overview of getting an MDM push certificate (and all other MDM-related certificates) see this [blog post](https://micromdm.io/blog/certificates/).
-The full process for obtaining an APNs vendor certificate is documented in a [blog post](http://enterprisemac.bruienne.com/2015/06/06/mdm-azing-setting-up-your-own-mdm-server/) by Pepjin Bruienne. 
+For an overview of getting an MDM push certificate (and all the other MDM-related certificates) see [this blog post](https://micromdm.io/blog/certificates/).
 
-Meanwhile, there are two other ways to obtain a certificate that might prove to be more expedient if you're looking to test and/or contribute to MicroMDM. 
+The full process for obtaining an APNs **Vendor** certificate is documented in a [blog post](http://enterprisemac.bruienne.com/2015/06/06/mdm-azing-setting-up-your-own-mdm-server/) by Pepjin Bruienne. Use the [certhelper tool](https://github.com/micromdm/tools) for performing the same steps in MicroMDM.
 
-a) If you already have the ServerApp with Device Management enabled, you can export the APNS certificate from Keychain Access. The certificate looks like `APSP:uuid` and has a UserID of `com.apple.mgmt.XServer:uuid`. Do **NOT** use this certificate for anything other than testing or development. You will not be able to renew it when it expires. 
+Meanwhile, there are two other ways to obtain a certificate that might prove to be more expedient if you're looking to test and/or contribute to MicroMDM:
 
-b) Jesse Peterson set up an MDM certificate service [here](https://mdmcert.download/). You can register and then download the certificate with the [`certhelper`](https://github.com/micromdm/tools/releases/tag/v1.2.0) binary. 
+a) If you already have the ServerApp with Device Management enabled, you can export the APNS certificate from Keychain Access. The certificate looks like `APSP:uuid` and has a UserID of `com.apple.mgmt.XServer:uuid`. Do **NOT** use this certificate for anything other than testing or development. You will have trouble renewing it when it expires. 
+
+b) Jesse Peterson has set up an MDM certificate service [here](https://mdmcert.download/). You can register and then download the certificate with the [`certhelper`](https://github.com/micromdm/tools/releases/tag/v1.2.0) binary. 
 
 # Up and Running with MicroMDM
 
 1) Download the latest [binary](https://github.com/micromdm/micromdm/releases/latest) from the Releases page and copy it somewhere in your PATH. (usr/local/bin) for example. 
-2) Run the binary
+2) Run the binary.
 ```
 sudo micromdm serve \
   -apns-cert /path/to/mdm_push_cert.p12 \
@@ -31,23 +32,41 @@ sudo micromdm serve \
   -server-url=https://my-server-url
 ```
 
-If the server URL is a internet routable address, micromdm will automatically bind to ports `443` and `80` and download a certificate from Let's Encrypt. 
-If you're running behind a firewall or don't want to bind with the default ports, you can pass a few extra flags. 
+If the server URL is a internet routable IP address, micromdm will automatically bind to ports `443` and `80` and download a certificate from Let's Encrypt to use for HTTPS. 
+If you're running behind a firewall or don't want to bind with the default ports, you can pass a few extra flags. See the 
 
 See `micromdm serve -h` for a full list of options for the `serve` command. 
 
 If everything went well, the binary should be running. You can go to `https://your-server-url/mdm/enroll` which will download an enrollment profile for your Mac. 
 
+# Connecting mdmctl
+To setup mdmctl to connect to the micromdm server you need to set some configuration parameters (which save to `~/.micromdm/default.json`):
+
+```
+mdmctl config set \
+  -api-token MySecretAPIKey \
+  -server-url https://my-server-url \
+```
+
+You'll also need to provide the `-api-key` switch with the same password to the `micromdm serve` command:
+
+```
+sudo micromdm serve \
+  -api-key MySecretAPIKey \
+...
+```
+
 # Connecting to DEP
-Note: Bootstrapping management tools like Munki is probably the reason most of us want an MDM right now, but DEP is not necessary for MicroMDM to work. You can skip to the "Profiles and Applications Section" if you don't have a DEP account. 
+Note: Bootstrapping management tools like Munki are probably the reason most of us want an MDM right now, but DEP is not necessary for MicroMDM to work. You can skip to the "Profiles and Applications Section" if you don't have a DEP account. 
 
 Got a DEP account? You can set up a virtual server for MicroMDM and sync your devices: 
 https://github.com/micromdm/micromdm/wiki/Connect-MicroMDM-with-DEP
 
 Once you're connected to DEP and can sync devices, you can assign a profile to them:
 
-Sample profile.json. Note the list of serial numbers to assign the profile to. 
+Use `mdmctl` to generate a aample profile.json. Note the list of serial numbers to assign the profile to. 
 ```
+mdmctl apply dep-profiles -template
 {
    "profile_name": "Test Profile",
    "url":"https://dev.micromdm.io/mdm/enroll",
@@ -64,10 +83,10 @@ Sample profile.json. Note the list of serial numbers to assign the profile to.
 
 Assign the profile:
 ```
-sudo micromdm apply dep-profile -f /tmp/profile.json
-updated profile CDACFE6013F926F5
+$ mdmctl apply dep-profile -f /tmp/profile.json
+Defined DEP Profile with UUID 4B05B09E8AC7E7FC12C8F3338E099310
 
-micromdm get dep profile -uuid=CDACFE6013F926F5
+$ mdmctl get dep profile -f - -uuid=4B05B09E8AC7E7FC12C8F3338E099310
 {
   "profile_name": "Test Profile",
   "url": "https://mdm.acmeinc.com/getconfig",
@@ -86,15 +105,35 @@ micromdm get dep profile -uuid=CDACFE6013F926F5
 # Profiles and Applications
 DEP enrollment is cool and all, but we want to be able to enforce some kind of configuration when a new device enrolls. The easiest way to do that is with a Blueprint. We're working on making blueprints configurable for each device, but for now this blueprint is global - it applies to every device enrolled. 
 
-## Blueprint
-A blueprint is a JSON file which contains a list of Application Manifest URLs and Profile payloads. 
-The blueprint _must_ be at this path: `/etc/micromdm/blueprint.json`. 
+## Profiles
+MicroMDM stores profiles in its database for use with Blueprints. To store a profile use this invocation:
 
-The blueprint JSON file contains just two keys. Here's an example below:
 ```
+$ mdmctl apply profiles -f /path/to/MyProfile.mobileconfig
+
+$ mdmctl get profiles
+Identifier             Length
+com.example.MyProfile  874
+```
+
+## Blueprint
+A blueprint is a JSON file which contains a list of Application Manifest URLs and Profile identifiers and an array of apply-at directives.
+
+The blueprint JSON file contains a few keys. To generate a sample file use the `-template flag`:
+```
+$ mdmctl apply blueprints -template
 {
-    "install_profile_mobileconfig_paths": ["/tmp/debug.mobileconfig"],
-    "install_application_manifest_urls": ["https://dev.micromdm.io/repo/munkitools-2.8.2.2855.plist"]
+  "uuid": "a480e3ee-a96b-4a4d-abcd-1af07229cc7e",
+  "name": "exampleName",
+  "install_application_manifest_urls": [
+    "https://mdm.example.org/repo/exampleAppManifest.plist"
+  ],
+  "profile_ids": [
+    "com.example.my.profile"
+  ],
+  "apply_at": [
+    "Enroll"
+  ]
 }
 ```
 
@@ -102,6 +141,20 @@ The manifests can be generated with the [appmanifest utility](https://github.com
 
 Both the manifest and pkg file that the manifest points to must be downloadable from a public URL. You can put them on S3 or any other fileserver. MicroMDM also supports serving a repository of files with the `-filerepo /path/to/folder` flag of the `serve` command.  
 The profile paths can be anywhere on the computer where micromdm is running. 
+
+Modify a profile to include URLs paths to app manifests and profile IDs that have been uploaded:
+
+
+
+```
+$ mdmctl apply blueprints -f /path/to/blueprint
+
+$ mdmctl get blueprints
+Name         UUID                     Manifests  Profiles  Apply At
+exampleName  a480e3ee-a96b-4a4d-abcd  1          1         Enroll
+```
+
+The "Apply At" (or "apply_at" in the JSON) above tells the when the MDM server will apply this Blueprint (that is - install the profiles and applications). Currently the only ApplyAt value is Enroll which happens at, well, Enrollment time (either DEP or standard enrollment).
  
 # Commands and Push API.
 
@@ -121,11 +174,11 @@ POST /v1/commands
 For both scheduling a command and sending a push notification, you will need to know the device's UDID. 
 The simplest way to do that is to run 
 ```
-sudo micromdm dev -describe SERIAL
+mdmctl get devices
 ```
 which will print some details about a device, including the UDID. 
 
-Note you may need to authentication to the API if you specified an API key with the `-api-key` parameter. If this is on the API will require HTTP Basic authentication. The username is "micromdm" and the password will be your API key.
+Note you may need to authenticate to the API if you specified an API key with the `-api-key` parameter. If this is on the API will require HTTP Basic authentication. The username is "micromdm" and the password will be your API key.
 
 ## Sending a Push notification to the device. 
 
