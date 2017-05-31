@@ -117,7 +117,7 @@ Identifier             Length
 com.example.MyProfile  874
 ```
 
-## Blueprint
+## Blueprints
 A blueprint is a JSON file which contains a list of Application Manifest URLs and Profile identifiers and an array of apply-at directives.
 
 The blueprint JSON file contains a few keys. To generate a sample file use the `-template flag`:
@@ -146,7 +146,6 @@ The profile paths can be anywhere on the computer where micromdm is running.
 Modify a profile to include URLs paths to app manifests and profile IDs that have been uploaded:
 
 
-
 ```
 $ mdmctl apply blueprints -f /path/to/blueprint
 
@@ -155,7 +154,7 @@ Name         UUID                     Manifests  Profiles  Apply At
 exampleName  a480e3ee-a96b-4a4d-abcd  1          1         Enroll
 ```
 
-The "Apply At" (or "apply_at" in the JSON) above tells the when the MDM server will apply this Blueprint (that is - install the profiles and applications). Currently the only ApplyAt value is Enroll which happens at, well, Enrollment time (either DEP or standard enrollment).
+The "Apply At" (or "apply_at" in the JSON above) tells the when the MDM server will apply this Blueprint (that is - install the profiles and applications). Currently the only ApplyAt value is Enroll which happens at, well, Enrollment time (either DEP or standard enrollment).
  
 # Commands and Push API.
 
