@@ -10,6 +10,7 @@ This page has links to project, blog posts and other media related to open sourc
 * [Installing OS X PKGs using an MDM service](http://enterprisemac.bruienne.com/2015/11/17/installing-os-x-pkgs-using-an-mdm-service/)
 * [MDM from scratch](https://groob.io/posts/mdm-experiments/)
 * [Munkiing around with DEP](https://groob.io/posts/dep-micromdm-munki/)
+* [Erik Gomez blog on Custom DEP - part 1](http://blog.eriknicolasgomez.com/2017/03/08/Custom-DEP-Part-1-An-Introduction/)
 
 
 ### Podcasts
