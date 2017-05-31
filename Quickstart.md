@@ -61,6 +61,7 @@ Note: Bootstrapping management tools like Munki are probably the reason most of 
 
 Got a DEP account? You can set up a virtual server for MicroMDM and sync your devices: 
 https://github.com/micromdm/micromdm/wiki/Connect-MicroMDM-with-DEP
+This must be done before establishing DEP profiles for devices.
 
 Once you're connected to DEP and can sync devices, you can assign a profile to them:
 
