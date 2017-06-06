@@ -46,6 +46,7 @@ To setup mdmctl to connect to the micromdm server you need to set some configura
 mdmctl config set \
   -api-token MySecretAPIKey \
   -server-url https://my-server-url \
+  -filerepo /path/to/pkg/folder
 ```
 
 You'll also need to provide the `-api-key` switch with the same password to the `micromdm serve` command:
@@ -116,6 +117,16 @@ $ mdmctl get profiles
 Identifier             Length
 com.example.MyProfile  874
 ```
+## Applications
+MDM is capable of installing [distribution style pkgs](https://github.com/micromdm/micromdm/wiki/distributing-packages-with-InstallApplication) if they are signed. MicroMDM attempts to make this option simple for the user. the `mdmctl` command can sign and upload a pkg file to the MicroMDM server's filerepo directory.
+
+Assuming you have a a developer certificate to sign the pkg in the keychain(or if the package is already signed), here is how you'd import munkitools:
+```
+mdmctl apply app -pkg ~/Desktop/mdmvid/munkitools-3.0.0.3333.pkg -sign "Developer ID Installer: groob (myid)" -upload
+```
+
+`mdmctl` will automatically generate an app manifest file and upload it to the server. 
+You can use the `mdmctl get apps` command to query the list of imported apps and get the ManifestURL, which will be required by a blueprint.  
 
 ## Blueprints
 A blueprint is a JSON file which contains a list of Application Manifest URLs and Profile identifiers and an array of apply-at directives.
@@ -138,7 +149,6 @@ $ mdmctl apply blueprints -template
 }
 ```
 
-The manifests can be generated with the [appmanifest utility](https://github.com/micromdm/tools#appmanifest) [download link](https://github.com/micromdm/tools/releases/download/v1.2.0/appmanifest)
 
 Both the manifest and pkg file that the manifest points to must be downloadable from a public URL. You can put them on S3 or any other fileserver. MicroMDM also supports serving a repository of files with the `-filerepo /path/to/folder` flag of the `serve` command.  
 The profile paths can be anywhere on the computer where micromdm is running. 
