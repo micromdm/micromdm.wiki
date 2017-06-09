@@ -29,7 +29,9 @@ b) Jesse Peterson has set up an MDM certificate service [here](https://mdmcert.d
 sudo micromdm serve \
   -apns-cert /path/to/mdm_push_cert.p12 \
   -apns-password=password_for_p12 \
-  -server-url=https://my-server-url
+  -server-url=https://my-server-url \
+  -filerepo /path/to/pkg/folder
+
 ```
 
 If the server URL is a internet routable IP address, micromdm will automatically bind to ports `443` and `80` and download a certificate from Let's Encrypt to use for HTTPS. 
@@ -46,7 +48,6 @@ To setup mdmctl to connect to the micromdm server you need to set some configura
 mdmctl config set \
   -api-token MySecretAPIKey \
   -server-url https://my-server-url \
-  -filerepo /path/to/pkg/folder
 ```
 
 You'll also need to provide the `-api-key` switch with the same password to the `micromdm serve` command:
