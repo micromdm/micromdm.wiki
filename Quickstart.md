@@ -86,10 +86,10 @@ mdmctl apply dep-profiles -template
 
 Assign the profile:
 ```
-$ mdmctl apply dep-profile -f /tmp/profile.json
+$ mdmctl apply dep-profiles -f /tmp/profile.json
 Defined DEP Profile with UUID 4B05B09E8AC7E7FC12C8F3338E099310
 
-$ mdmctl get dep profile -f - -uuid=4B05B09E8AC7E7FC12C8F3338E099310
+$ mdmctl get dep-profiles -f - -uuid=4B05B09E8AC7E7FC12C8F3338E099310
 {
   "profile_name": "Test Profile",
   "url": "https://mdm.acmeinc.com/getconfig",
