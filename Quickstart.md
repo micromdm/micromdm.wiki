@@ -67,7 +67,7 @@ This must be done before establishing DEP profiles for devices.
 
 Once you're connected to DEP and can sync devices, you can assign a profile to them:
 
-Use `mdmctl` to generate a aample profile.json. Note the list of serial numbers to assign the profile to. 
+Use `mdmctl` to generate a sample profile.json. Note the list of serial numbers to assign the profile to. 
 ```
 mdmctl apply dep-profiles -template
 {
