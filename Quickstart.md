@@ -69,7 +69,7 @@ Once you're connected to DEP and can sync devices, you can assign a profile to t
 
 Use `mdmctl` to generate a sample profile.json. Note the list of serial numbers to assign the profile to. 
 ```
-mdmctl apply dep-profiles -template
+mdmctl apply dep-profiles -template > /tmp/profile.json
 {
    "profile_name": "Test Profile",
    "url":"https://dev.micromdm.io/mdm/enroll",
