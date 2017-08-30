@@ -71,15 +71,15 @@ The default HTTP ports are 443 and 80 (privileged ports) and the default databas
 
 ## DEP anchor certificate
 
-When using self-signed certs DEP has a mechanism to tell the device to trust the MDM server initially (as straight out of the box/freshly booted the device will not trust your MDM self-signed cert). The DEP profile has capacity to specify an anchor cert.
+When using self-signed certificates in the MDM server DEP has a mechanism to tell the device to trust the MDM server initially (as straight out of the box/freshly booted the device will not trust your MDM self-signed certificate). The DEP profile has capacity to specify an "anchor" cert.
 
-MicroMDM makes working with these easy when using the `mdmctl apply dep-profiles -f /path/to/dep-profile.json` syntax to apply a DEP profile. `mdmctl` as two additional switches here: `-anchor` and `-use-server-cert`. The anchor switches takes a PEM certificate and properly encodes it into the DEP profile. The use-server-cert switch simply uses the certificate mdmctl connects to inject into the DEP profile for you. The latter switch is probably all you need to make quick work of using a self-signed certificate. E.g.:
+MicroMDM makes working with these easy when using the `mdmctl apply dep-profiles -f /path/to/dep-profile.json` syntax to apply a DEP profile. It as two additional switches here: `-anchor` and `-use-server-cert`. The anchor switche takes a path to a PEM certificate and properly encodes it into the DEP profile. The use-server-cert switch simply uses the certificate mdmctl uses to connect to MicroMDM to inject into the DEP profile for you. The `-use-server-cert` switch is probably all you need to make quick work of using a self-signed certificate. E.g.:
 
 ```
 mdmctl apply dep-profiles -use-server-cert -f /path/to/dep-profile.json
 ```
 
-Or, to explicitly specific an anchor certificate:
+Or, to explicitly specific an anchor certificate (i.e. in cases of more complicated setups like proxied HTTPS, etc.):
 
 ```
 mdmctl apply dep-profiles -anchor /path/to/anchor.pem -f /path/to/dep-profile.json
