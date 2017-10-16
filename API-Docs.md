@@ -3,7 +3,7 @@
 Trigger a push notification manually. This endpoint is mainly used for debugging. 
 
 ### **GET** - /push/{{device-udid}}
-
+<details>
 #### CURL
 
 ```sh
@@ -16,6 +16,7 @@ curl -X GET "https://dev.micromdm.io/push/<device-udid>" \
 - Basic Authentication
   - **username**: micromdm
   - **password**: your-api-token
+</details>
 
 # MDM Commands
 ## DeviceInformation
