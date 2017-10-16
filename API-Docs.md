@@ -2,7 +2,7 @@
 
 Trigger a push notification manually. This endpoint is mainly used for debugging. 
 
-### **GET** - /push/<device-udid>
+### **GET** - /push/{{device-udid}}
 
 #### CURL
 
