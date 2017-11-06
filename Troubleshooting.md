@@ -52,7 +52,7 @@ Stream relevant logs on macOS 10.12+:
 
 ## Re-enroll a DEP Mac without having to wipe the device
 
-10.13 (Warning, this trick may not last much longer. Ensure you do not depend on it for production workflows.)
+10.13 (Warning, this method is unsupported by Apple. Ensure you do not depend on it for production workflows.)
 
 https://gist.github.com/opragel/12555098f5894267c3aba2a7c023a823
 
