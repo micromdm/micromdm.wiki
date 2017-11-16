@@ -22,7 +22,7 @@ Next, Go to the DEP portal and create a "MDM Server" (as its called in the DEP p
 Next, You'll have to import the downloaded `p7m` file somewhere that MicroMDM can access. 
 
 ```
-mdmctl apply dep-tokens -import-token /Users/groob/Downloads/my_dep_token.p7m
+mdmctl apply dep-tokens -import /Users/groob/Downloads/my_dep_token.p7m
 imported DEP token
 ```
 
