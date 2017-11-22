@@ -20,6 +20,7 @@ Meanwhile, there are two other ways to obtain a certificate that might prove to 
 a) If you already have the ServerApp with Device Management enabled, you can export the APNS certificate from Keychain Access. The certificate looks like `APSP:uuid` and has a UserID of `com.apple.mgmt.XServer:uuid`. Do **NOT** use this certificate for anything other than testing or development. You will have trouble renewing it when it expires. 
 
 b) Jesse Peterson has set up an MDM certificate service [here](https://mdmcert.download/). You can register and then download the certificate with the [`certhelper`](https://github.com/micromdm/tools/releases/tag/v1.2.0) binary. 
+If you're using the `certhelper` tool to request a certificate through `mdmcert.download`, follow the steps on the wiki page [here](https://github.com/micromdm/micromdm/wiki/mdmcert.download).
 
 # Up and Running with MicroMDM
 
