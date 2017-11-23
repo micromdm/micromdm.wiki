@@ -24,3 +24,13 @@ Port 80 is only used to enforce a redirect from 80 -> 443 on the web server.
 
 Other configurations, [like running MicroMDM with self signed certificates](https://github.com/micromdm/micromdm/wiki/Using-MicroMDM-with-self-signed-certificates) are also possible. 
 
+# Outgoing connections
+
+MicroMDM makes a number of outgoing connections to Apple services, including `mdmenrollment.apple.com` and the APNS(push notification) service. These outgoing connections require an outbound connections on port 443. 
+
+# Usage 
+
+MicroMDM, like other web services will require more resources with usage. The more devices you enroll, the bigger the requirements. However, something that makes MDM unique from other servers is that devices will not check in with the server unless they receive a push notification. This makes the server use mostly idle, unless a new MDM command (ex Installing a profile) is queued for a specific device. 
+
+If you're using MicroMDM mainly for bootstrapping macOS devices, the server will have relatively low utilization outside of your enrollment period. 
+
