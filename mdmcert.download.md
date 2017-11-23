@@ -54,7 +54,7 @@ certhelper mdmcert.download -cert ./server.crt -key ./server.key -decode ./mdm_s
 
 The decode step will create a file called `mdmcert.download_PushCertificateRequest`. Use that in step 5.
 
-Step 5. Upload your `mdmcert.download_PushCertificateRequest` file to identity.apple.com.
+Step 5. Upload your `mdmcert.download_PushCertificateRequest` file to identity.apple.com. You will be able to download a certificate that looks like "MDM_ McMurtrie Consulting LLC_Certificate.pem".
 
 The `ProviderPrivateKey.key` file will be your private key for the push certificate. 
 
@@ -62,4 +62,5 @@ Keep all the files you've created today safely, to start micromdm you'll need:
 - The certificate from identity.apple.com
 - The private key, `ProviderPrivateKey.key`
 - The password for the private key, the password you specified in step 2.
+
 
