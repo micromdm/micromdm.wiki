@@ -24,3 +24,9 @@ mdmctl remove block -udid=564DF4AE-96B5-72BF-02C4-6B8B94BA5BF4
 ```
 
 Run the remove command before enrolling the device again. 
+
+# Known Issues
+- BUG: Running the server with `-http-debug` causes the device to always see an HTTP Status OK (200) response. 
+https://github.com/micromdm/go4/issues/7
+- TODO: Device blocks are only allowed using a UDID. This is because the current implementation uses the `/connect` endpoint which does not normally show the serial number in the request. Adding a check-in middleware would allow blocking based on a few other attributes like serial number. 
+- TODO: Listing blocked devices is not implemented. It would be possible to have `mdmctl get devices` to have custom columns, one of which could display the blocked status. 
