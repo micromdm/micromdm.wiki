@@ -3,6 +3,8 @@ List of known MDM/DEP/VPP related radars.
 # Unresolved issues
 * [storedownloadd hangs and blocks install of other applications](https://openradar.appspot.com/26517261)  
 * [DEP (MDM) Setup Assistant enrollment & Over-the-Air Profile Service Phase 2 & 3 certificates missing](https://openradar.appspot.com/radar?id=4957320861712384)
+* [/usr/libexec/mdmclient dep nag does not nag if user has doNotDisturb enabled](https://openradar.appspot.com/35571322)
+* [/usr/libexec/mdmclient should be able to enroll into DEP mdm](https://openradar.appspot.com/35295502)
 
 # Resolved issues
 
