@@ -30,7 +30,7 @@ MicroMDM makes a number of outgoing connections to Apple services, including `md
 
 # Usage 
 
-MicroMDM, like other web services will require more resources with usage. The more devices you enroll, the bigger the requirements. However, something that makes MDM unique from other servers is that devices will not check in with the server unless they receive a push notification. This makes the server use mostly idle, unless a new MDM command (ex Installing a profile) is queued for a specific device. 
+MicroMDM, like other web services will require more resources with usage. The more devices you enroll, the bigger the requirements. However, something that makes MDM unique from other servers is that devices will not check in with the server unless they receive a push notification. This makes the server usage mostly idle, unless a new MDM command (ex Installing a profile) is queued for a specific device. 
 
 If you're using MicroMDM mainly for bootstrapping macOS devices, the server will have relatively low utilization outside of your enrollment period. 
 
