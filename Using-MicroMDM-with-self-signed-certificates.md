@@ -69,6 +69,12 @@ The default HTTP ports are 443 and 80 (privileged ports) and the default databas
 	-config-path /path/to/my/config
 ```
 
+Also note on Linux the capabilities system can give specific binaries listen-only ability:
+
+```
+sudo setcap 'cap_net_bind_service=+ep' ./micromdm
+```
+
 ## DEP anchor certificate
 
 When using self-signed certificates in the MDM server DEP has a mechanism to tell the device to trust the MDM server initially (as straight out of the box/freshly booted the device will not trust your MDM self-signed certificate). The DEP profile has capacity to specify an "anchor" cert.
