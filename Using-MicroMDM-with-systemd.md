@@ -60,3 +60,5 @@ sudo systemctl restart micromdm.service
 - https://www.digitalocean.com/community/tutorials/systemd-essentials-working-with-services-units-and-the-journal
 - https://www.freedesktop.org/software/systemd/man/systemd.service.html
 
+# Accessing the logs once micromdm.service is running with systemd
+sudo journalctl -u micromdm.service -f
