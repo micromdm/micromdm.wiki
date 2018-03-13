@@ -61,4 +61,6 @@ sudo systemctl restart micromdm.service
 - https://www.freedesktop.org/software/systemd/man/systemd.service.html
 
 # Showing micromdm logs using journalctl
+```
 sudo journalctl -u micromdm.service -f
+```
