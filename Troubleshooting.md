@@ -15,6 +15,12 @@ May 21 17:13:40 admins-Mac storedownloadd[532]: DownloadQueue: Will start any re
 
 # DEP & MDM Testing + Troubleshooting
 
+## Check DEP record for a macOS device
+
+The following command will display the DEP ("Prestage") profile for a macOS device in 10.13 and above:
+
+    sudo /usr/bin/profiles show -type enrollment
+
 ## Force DEP check in
 
 This command will force a machine to check up on its DEP configuration record, display configuration contents, and prompt user to enroll in MDM if the machine currently isn't. 
@@ -59,6 +65,7 @@ Stream relevant logs on macOS 10.12+:
 ## Re-enroll a DEP Mac without having to wipe the device
 
 10.13 (Warning, this method is unsupported by Apple. Ensure you do not depend on it for production workflows.)
+[Double warning from Owen: I have not tested this in 10.13.4. Have you? Let me know!]
 
 https://gist.github.com/opragel/12555098f5894267c3aba2a7c023a823
 
