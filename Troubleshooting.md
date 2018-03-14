@@ -21,6 +21,9 @@ This command will force a machine to check up on its DEP configuration record, d
 
 10.13.4 and above:
 
+    sudo /usr/bin/profiles renew -type enrollment
+
+10.11 and above:
 
     sudo /usr/libexec/mdmclient dep nag
 
