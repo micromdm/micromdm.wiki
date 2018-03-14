@@ -17,7 +17,7 @@ May 21 17:13:40 admins-Mac storedownloadd[532]: DownloadQueue: Will start any re
 
 ## Check DEP record for a macOS device
 
-The following command will display the DEP ("Prestage") profile for a macOS device in 10.13 and above:
+The following command will display the DEP record ("Prestage Enrollment" in Jamf) for a macOS device in 10.13 and above:
 
     sudo /usr/bin/profiles show -type enrollment
 
