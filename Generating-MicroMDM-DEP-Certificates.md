@@ -17,7 +17,7 @@ This will create a folder in your current path called `mdm-certificates` with th
 
 ## Apple Developer Portal (Request the MDM CSR)
 
-Log into your [Apple Developer Portal](developer.apple.com).
+Log into your [Apple Developer Portal](https://developer.apple.com/account).
 
 On the **Certificates, IDs & Profiles** Tab, make sure you are looking at **iOS, tvOS, watchOS** tab, or the MDM CSR wont be visible.
 
