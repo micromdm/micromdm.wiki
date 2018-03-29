@@ -30,6 +30,8 @@ Step 2. Create a Certificate Signing Request
 certhelper provider -csr -cn=mdm-certtool -password=secret -country=US -email=your_email@acme.co
 ```
 
+certhelper can be found [here](https://github.com/micromdm/tools/releases). Please use v1.2.0 or higher.
+
 Now your folder will include the following files:
 
 ```
