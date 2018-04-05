@@ -147,7 +147,7 @@ A blueprint is a JSON file which contains a list of Application Manifest URLs an
 
 The blueprint JSON file contains a few keys. To generate a sample file use the `-template flag`:
 ```
-$ mdmctl apply blueprints -template
+$ mdmctl apply blueprints -template > /tmp/blueprint.json
 {
   "uuid": "a480e3ee-a96b-4a4d-abcd-1af07229cc7e",
   "name": "exampleName",
