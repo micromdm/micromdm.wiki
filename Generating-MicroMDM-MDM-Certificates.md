@@ -1,4 +1,4 @@
-# Generating MicroMDM DEP Certificates
+# Generating MicroMDM MDM Certificates
 
 **mdmctl** is utility that helps obtain a MDM Push Certificate using the Apple Developer MDM CSR option in the enterprise developer portal.
 
