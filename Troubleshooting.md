@@ -90,6 +90,6 @@ https://gist.github.com/opragel/12555098f5894267c3aba2a7c023a823
 * Press Command + Option + Control + T during Setup Assistant to open Terminal.
 * Press Command + Option + Control + C during Setup Assistant to open Console.
 
-# Issues with Apple Push Notification service certificates
+# APNs certificate issues
 
 See Apple support article: https://support.apple.com/en-us/HT208643
