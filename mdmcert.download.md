@@ -17,10 +17,10 @@ As it says (and continuing on to step #6 in the instructions) check your email a
 
 ```
 $ mdmctl mdmcert.download -decrypt=/Users/admin/Downloads/mdm_signed_request.20180502_222719_332.plist.b64.p7
-Request successfully sent to mdmcert.download. Your CSR should now
-be signed. Check your email for next steps. The -decode step should
-be used now to extract the CSR request to be uploaded to Apple.
-eternity:micromdm jesse$ cat mdmcert.download.pki.key 
+Successfully able to decrypt the MDM Push Certificate request! Please upload
+the file 'mdmcert.download.push.req' to Apple by visiting https://identity.apple.com
+Once your Push Certificate is signed by Apple you can download it
+and import it into MicroMDM using the `mdmctl mdmcert upload` command
 ```
 
 That's it! Your work with [mdmcert.download](https://mdmcert.download) is done. But now we need to upload this request to Apple.
