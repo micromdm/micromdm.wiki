@@ -1,3 +1,44 @@
+**If you're using a recent MicroMDM build (as of May 2nd, 2018), there's now a newer, much easier process to follow. If you're using a MicroMDM 1.2.0 or earlier, or an earlier source version scroll down to the legacy `certhelper` section.**
+
+# Using the `mdmctl` method
+
+Follow the [mdmcert.download instructions](https://mdmcert.download/instructions) until you reach step #4 (using your open source MDM software, in this case MicroMDM). Basically sign up and verify your email.
+
+Then, create a new request with `mdmctl`:
+
+```
+$ mdmctl mdmcert.download -new -email=cool.mdm.admin@example.org
+Request successfully sent to mdmcert.download. Your CSR should now
+be signed. Check your email for next steps. Then use the -decrypt option
+to extract the CSR request which will then be uploaded to Apple.
+```
+
+As it says (and continuing on to step #6 in the instructions) check your email and download the attached signed and encrypted CSR request. Then decrypt this attached file:
+
+```
+$ mdmctl mdmcert.download -decrypt=/Users/admin/Downloads/mdm_signed_request.20180502_222719_332.plist.b64.p7
+Request successfully sent to mdmcert.download. Your CSR should now
+be signed. Check your email for next steps. The -decode step should
+be used now to extract the CSR request to be uploaded to Apple.
+eternity:micromdm jesse$ cat mdmcert.download.pki.key 
+```
+
+That's it! Your work with [mdmcert.download](https://mdmcert.download) is done. But now we need to upload this request to Apple.
+
+Now, upload the file `mdmcert.download.push.req` to [https://identity.apple.com](https://identity.apple.com) by using the green 'Create a Certificate' button at top right. You will then be able to download an actual Push Certificate! The filename will be similar to `MDM_ McMurtrie Consulting LLC_Certificate.pem` (note the accompanying private key will be in `mdmcert.download.push.key`.
+
+Now we need to upload this certificate to MicroMDM for use:
+
+```
+$ mdmctl mdmcert upload -cert="/Users/admin/Downloads/MDM_ McMurtrie Consulting LLC_Certificate.pem" -private-key=mdmcert.download.push.key
+```
+
+You should now be able to use MDM with push certificates!
+
+_Note: you can provide passwords for any of the PKI exchange or Push certificate private keys if you like. Use the `-h` option to list all the options for `mdmctl mdmcert.download`_.
+
+# Using the legacy `certhelper` method
+
 First, sign up for https://mdmcert.download and verify your email. Once you're linked to the instructions page, you can follow the steps below.
 Make sure you use the same email address in the steps below as you used to sign up.
 
@@ -64,4 +105,3 @@ Keep all the files you've created today safely, to start micromdm you'll need:
 - The certificate from identity.apple.com
 - The private key, `ProviderPrivateKey.key`
 - The password for the private key, the password you specified in step 2.
-
