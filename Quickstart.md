@@ -40,7 +40,7 @@ For .pem Push Certificates
 ```
 sudo micromdm serve \
   -apns-cert /path/to/mdm_push_cert.pem \
-  -apns-key /path/to/ProviderPrivateKey.key \
+  -apns-key /path/to/PushCertificatePrivateKey.key \
   -apns-password=password_for_privatekey \
   -server-url=https://my-server-url \
   -filerepo /path/to/pkg/folder
