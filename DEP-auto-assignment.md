@@ -14,7 +14,7 @@ $ mdmctl apply dep-profiles -f /path/to/dep-profile.json
 Defined DEP Profile with UUID E89A6389E5AAABCD8238072A0C76D3862
 ```
 
-This workflow continues to work fine. However it meant that if you added new devices to the DEP portal for your MDM server you had to manually go back, add the serials to the profile, and re-apply it.
+This workflow continues to work fine. However it means that if you add new devices to the DEP portal for your MDM server you have to manually go back to add the serials to the profile and re-apply it.
 
 ## Auto-assignment
 
