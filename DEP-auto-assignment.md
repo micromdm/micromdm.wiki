@@ -34,7 +34,7 @@ $ mdmctl apply dep-autoassigner -filter='*' -uuid E89A6389E5AAABCD8238072A0C76D3
 saved auto-assign filter '*' to DEP profile UUID 'E89A6389E5AAABCD8238072A0C76D3862'
 newly added DEP devices will be auto-assigned to the above profile UUID
 ```
-(*Note:* the default filter is the `*` filter, so you can omit this switch if you like.)
+(*Note:* the default filter is the `*` filter here, unlike above, so you can omit this switch if you like.)
 
 ## Listing and working with auto-assigner(s)
 
