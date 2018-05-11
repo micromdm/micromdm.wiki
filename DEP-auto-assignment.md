@@ -53,3 +53,33 @@ $ mdmctl get dep-autoassigners
 Filter  DEP Profile UUID
 ```
 (*Note:* again the default filter is `*`, so you can omit the `-filter` switch if you like.)
+
+## Warnings
+
+You may see some warnings and errors with DEP assignment and device updates. Most of them are innocuous and can be ignored:
+
+```
+warning: no existing device for DEP device update: C01234ABC567
+```
+
+This means we received a DEP device "update" from the Apple DEP service but this device doesn't exist in our database. We update the database for this device anyway, so this is just a warning for you.
+
+```
+warning: re-adding existing DEP device: C01234ABC567
+```
+
+This means we received a DEP device "addition' from the Apple DEP service but the device is already in our database. We update the database for this device anyway, but this is just a warning. This could be a device that went from a normal MDM enrollment to a DEP enrollment, for example.
+
+```
+warning: DEP device unassigned: C01234ABC567
+```
+
+This means the device was unassigned from the MDM server. We update the device status in the database but do not remove the device from MicroMDM. If the device is added back to the DEP profile you'll also likely get the above warning, too.
+
+## Testing DEP updates quicker
+
+Need to force a DEP sync for testing the auto-assign (or any other DEP operations?). Try the Sync Now API endpoint:
+
+```
+$ curl -v -u micromdm:$APIKEY -X POST https://mdm.example.org/v1/dep/syncnow
+```
