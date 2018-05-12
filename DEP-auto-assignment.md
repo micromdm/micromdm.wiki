@@ -68,7 +68,7 @@ This means we received a DEP device "update" from the Apple DEP service but this
 warning: re-adding existing DEP device: C01234ABC567
 ```
 
-This means we received a DEP device "addition' from the Apple DEP service but the device is already in our database. We update the database for this device anyway, but this is just a warning. This could be a device that went from a normal MDM enrollment to a DEP enrollment, for example.
+This means we received a DEP device "addition' from the Apple DEP service but the device is already in our database. We update the database for this device anyway, but this is just a warning. Usually this is just a device that has DEP-enrolled more than once. But this could also be a device that went from a normal MDM enrollment to a DEP enrollment, for example.
 
 ```
 warning: DEP device unassigned: C01234ABC567
