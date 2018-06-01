@@ -49,6 +49,18 @@ sudo ./micromdm serve \
 	-tls-key server.key
 ```
 
+You may also want to enable the "skip-verify" mode in your `mdmctl` configuration, too:
+
+```
+mdmctl config set \
+	-api-token 12345
+	-name MySelfSignedMDMServer
+	-server-url https://mdm.example.org/
+	-skip-verify true
+```
+
+This will disable certificate chain verification on the client side. Alternatively you should be able to add your certificate to your OS's trust store as well.
+
 ## Not running as root
 
 The default HTTP ports are 443 and 80 (privileged ports) and the default database location is in `/var/db/micromdm` (also likely privileged). MicroMDM can change the port numbers and database location to be able to run without being root. Combing this with the self-signed certificate invocation looks like this:
