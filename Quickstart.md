@@ -82,6 +82,8 @@ Once you're connected to DEP and can sync devices, you can assign a profile to t
 
 Use `mdmctl` to generate a sample profile.json. Note the list of serial numbers to assign the profile to. 
 ```
+Generate your own GUID for the org_magic string.
+
 mdmctl apply dep-profiles -template > /tmp/profile.json
 {
    "profile_name": "Test Profile",
