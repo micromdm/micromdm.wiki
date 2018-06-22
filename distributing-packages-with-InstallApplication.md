@@ -1,5 +1,5 @@
 ## Package Repo
-The `-pkg-repo` flag points to a folder that contains signed packages and [application manifests](http://help.apple.com/deployment/osx/#/ior5df10f73a).
+The `-filerepo` flag points to a folder that contains signed packages and [application manifests](http://help.apple.com/deployment/osx/#/ior5df10f73a).
 How you choose to organize the directory is up to you, the server will make the files and directories available at `https://serverurl/repo`
 
 ### Creating and Signing Packages
