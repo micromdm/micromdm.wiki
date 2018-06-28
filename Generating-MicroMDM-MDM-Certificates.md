@@ -85,7 +85,7 @@ This downloaded the **DEPPublicKey** to `mdm-certificates` folder
 
 Now that you have the public key of your mdm server, you can now talk to Apple Push Network services.
 
-Log into [deploy.apple.com](http://deploy.apple.com/)
+Log into [deploy.apple.com](http://deploy.apple.com/) or [school.apple.com](http://school.apple.com/)
 
 Click on **Device Enrollment Program** and **Manage Servers** and **Add MDM Server.**
 
