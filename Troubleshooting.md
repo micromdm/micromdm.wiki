@@ -11,6 +11,7 @@ If you're seeing Device Enrollment Protocol (DEP) or other Mobile Device Managem
 Also, make sure that Apple isn't currently reporting issues with Apple Business Manager/Apple School Manager, Device Enrollment Program, iOS Device Activation (https://support.apple.com/en-us/ht201407), Volume Purchase Program, and APNs using the links below.
 
 ABM/ASM, DEP, iOS Activation, VPP: https://www.apple.com/support/systemstatus/
+
 APNs, APNs Sandbox: https://developer.apple.com/system-status/
 
 ## Checking for or requesting a DEP profile on macOS
