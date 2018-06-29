@@ -1,3 +1,30 @@
+# Emergency Apple Push Notification Services (APNs) certificate issues!
+
+Contact Apple support: https://support.apple.com/en-us/HT208643
+
+# Sanity check
+
+## Don't forget about the account and terms of service!
+
+If you're seeing Device Enrollment Protocol (DEP) or other Mobile Device Management (MDM) failures across the board and they don't seem to be immediately explainable, make sure to try logging into your DEP/ABM portal account and check if there are new terms of services that need to be accepted (https://support.apple.com/en-us/HT203063). Also, make sure that Apple isn't currently reporting issues with Apple Business Manager/Apple School Manager, Device Enrollment Program, iOS Device Activation (https://support.apple.com/en-us/ht201407), Volume Purchase Program, and APNs using the links below.
+
+ABM/ASM, DEP, iOS Activation, VPP: https://www.apple.com/support/systemstatus/
+APNs, APNs Sandbox: https://developer.apple.com/system-status/
+
+## Checking for or requesting a DEP profile on macOS
+
+Request a DEP profile for a macOS device in 10.13 and above:
+
+    sudo /usr/bin/profiles renew -type enrollment
+
+Display the DEP profile for a macOS device in 10.13 and above:
+
+    sudo /usr/bin/profiles show -type enrollment
+
+Request/show DEP profile for a macOS device (deprecated and not functional beyond 10.13.4)
+
+    sudo /usr/libexec/mdmclient dep nag
+
 # Known issues with MDM
 
 ## storedownloadd
@@ -10,20 +37,17 @@ May 21 17:13:40 admins-Mac storedownloadd[532]: DownloadQueue: Will start any re
 ```
 ## Only one local user can be MDM enabled at a time
 
-* https://developer.apple.com/library/content/documentation/Miscellaneous/Reference/MobileDeviceManagementProtocolRef/3-MDM_Protocol/MDM_Protocol.html
-* Jamf-specific info isn't necessarily relevant, but helps illustrate issue: https://www.jamf.com/jamf-nation/articles/372/enabling-mdm-for-local-user-accounts
+(Requires further details & citations) Unless using directory accounts, Apple's MDM protocol says that only one local user can be enabled for MDM. This has historically caused the most issues in some commercial solutions that attempt to install device-level VPP apps via the user channel [needs better citations].
+
+This has been an issue since device-level VPP was introduced:
+
+https://www.jamf.com/jamf-nation/articles/372/enabling-mdm-for-local-user-accounts
 
 # DEP & MDM Testing + Troubleshooting
 
-## Check DEP record for a macOS device
-
-The following command will display the DEP record ("Prestage Enrollment" in Jamf) for a macOS device in 10.13 and above:
-
-    sudo /usr/bin/profiles show -type enrollment
-
 ## Force DEP check in
 
-This command will force a machine to check up on its DEP configuration record, display configuration contents, and prompt user to enroll in MDM if the machine currently isn't. 
+Force a machine to check up on its DEP configuration record, display configuration contents, and prompt user to enroll in MDM if the machine currently isn't. 
 
 10.13.4 and above:
 
@@ -35,7 +59,7 @@ This command will force a machine to check up on its DEP configuration record, d
 
 ## Check if a machine was enrolled via DEP (10.13+)
 
-This command will display 'An enrollment profile is currently installed on this system' on a device if it was enrolled via DEP. Enrolling via methods other than DEP in 10.13.2 and beyond require manual user approval for complete MDM capabilities.
+Show whether a machine has a device enrollment profile present (10.13.0+), and whether the MDM enrollment is user approved (10.13.4+)
 
     /usr/bin/profiles status -type enrollment
 
@@ -43,7 +67,9 @@ This command will display 'An enrollment profile is currently installed on this 
 
 Enable MDM debug logging
 
-For macOS 10.12+ use this configuration profile: https://gist.github.com/opragel/2b9c518f9a27dce787ed45da832708e2
+For macOS 10.12+ use this configuration profile: 
+
+https://gist.github.com/opragel/2b9c518f9a27dce787ed45da832708e2
 
 For OS X 10.11 and below, use the following commands to enable MDM debug logging:
 
@@ -61,11 +87,13 @@ Stream relevant logs on macOS 10.12+:
     log stream --info --debug --predicate 'subsystem contains "com.apple.ManagedClient.cloudconfigurationd"'
     log stream --info --debug --predicate 'processImagePath contains "mdmclient" OR processImagePath contains "storedownloadd"'
 
-
 ## Re-enroll a DEP Mac without having to wipe the device
 
-10.13 (Warning, this method is unsupported by Apple. Ensure you do not depend on it for production workflows.)
-[Double warning from Owen: I have not tested this in 10.13.4. Have you? Let me know!]
+10.13
+
+Owen's big warning: Apple does not support this and as of 10.13 they made completely clearing the MDM profile if marked non-removable outside of recovery possible. I strongly recommend ignoring the script unless it very coincidentally solves a big problem for you. This was only useful to me for a select few early 10.13 machines that were set to the right MDM server, but had the wrong local user locally enabled for MDM. It became a non-starter with UAMDM in 10.13.4, which will continue to be true even if Apple doesn't finish sealing off access by 10.14.
+
+Recommendation: boot to recovery, perform corrections, boot back into the OS, and re-initiate MDM enrollment as necessary.
 
 https://gist.github.com/opragel/12555098f5894267c3aba2a7c023a823
 
@@ -89,7 +117,3 @@ https://gist.github.com/opragel/12555098f5894267c3aba2a7c023a823
 
 * Press Command + Option + Control + T during Setup Assistant to open Terminal.
 * Press Command + Option + Control + C during Setup Assistant to open Console.
-
-# APNs certificate issues
-
-See Apple support article: https://support.apple.com/en-us/HT208643
