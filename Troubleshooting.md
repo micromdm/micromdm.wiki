@@ -1,4 +1,6 @@
-# Emergency Apple Push Notification Services (APNs) certificate issues!
+Note: The DEP & MDM Testing + Troubleshooting is the most relevant for MDM developers, but please review the Sanity Check section first unless 100% confident!
+
+# Emergency Apple Push Notification Services (APNs) certificate issues
 
 Contact Apple support: https://support.apple.com/en-us/HT208643
 
