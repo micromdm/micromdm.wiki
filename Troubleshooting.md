@@ -4,7 +4,7 @@ Note: The DEP & MDM Testing + Troubleshooting is the most relevant for MDM devel
 
 Contact Apple support: https://support.apple.com/en-us/HT208643
 
-# Sanity check
+# Sanity Check
 
 ## Don't forget about the account and terms of service!
 
