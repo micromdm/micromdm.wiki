@@ -95,7 +95,7 @@ Stream relevant logs on macOS 10.12+:
 
 10.13
 
-Owen's big warning: Apple does not support this and as of 10.13 they made completely clearing the MDM profile if marked non-removable outside of recovery possible. I strongly recommend ignoring the script unless it very coincidentally solves a big problem for you. This was only useful to me for a select few early 10.13 machines that were set to the right MDM server, but had the wrong local user locally enabled for MDM. It became a non-starter with UAMDM in 10.13.4, which will continue to be true even if Apple doesn't finish sealing off access by 10.14.
+Owen's big warning: Apple does not support this and as of 10.13 they made completely clearing the MDM profile if marked non-removable outside of recovery impossible - as in, switching MDMs without booting to recovery was impossible unless you took abnormally special care to put yourself in a place to migrate MDMs (you'll know if you have). I strongly recommend ignoring the script below unless it very coincidentally solves a big problem for you. This was only useful to me for a select few early 10.13 machines that were set to the right MDM server, but had the wrong local user locally enabled for MDM. It became a non-starter with UAMDM in 10.13.4, which will continue to be true even if Apple doesn't finish sealing off access by 10.14.
 
 Recommendation: boot to recovery, perform corrections, boot back into the OS, and re-initiate MDM enrollment as necessary.
 
