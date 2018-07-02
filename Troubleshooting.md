@@ -10,6 +10,8 @@ Contact Apple support: https://support.apple.com/en-us/HT208643
 
 If you're seeing Device Enrollment Protocol (DEP) or other Mobile Device Management (MDM) failures across the board and they don't seem to be immediately explainable, make sure to try logging into your DEP/ABM portal account and check if there are new terms of services that need to be accepted (https://support.apple.com/en-us/HT203063).
 
+The DEP API should throw this error if new terms of service need to be accepted: `T_C_NOT_SIGNED`
+
 Also, make sure that Apple isn't currently reporting issues with Apple Business Manager/Apple School Manager, Device Enrollment Program, iOS Device Activation (https://support.apple.com/en-us/ht201407), Volume Purchase Program, and APNs using the links below.
 
 * ABM/ASM, DEP, iOS Activation, VPP: https://www.apple.com/support/systemstatus/
