@@ -8,7 +8,7 @@ In this article we will:
 2. Generate your certificate
 3. Run MicroMDM using the certificate.
 
-_The steps in this guide use Ubuntu 18.04 LTS and macOS 10.12.6 as a reference but should be fairly easy to adapt to other setups_
+_The steps in this guide use Ubuntu 18.04 LTS as a reference but should be fairly easy to adapt to other setups_
 
 ## Install Certbot
 
