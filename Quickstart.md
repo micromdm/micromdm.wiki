@@ -47,10 +47,11 @@ sudo micromdm serve \
 
 ```
 
-If the server URL is a internet routable IP address, micromdm will automatically bind to ports `443` and `80` and download a certificate from Let's Encrypt to use for HTTPS. 
-If you're running behind a firewall or don't want to bind with the default ports, you can pass a few extra flags. See the 
+If the server URL is a internet routable IP address, micromdm will automatically bind to ports `443` and `80` and download a certificate from Let's Encrypt to use for HTTPS.
 
-See `micromdm serve -h` for a full list of options for the `serve` command. 
+**Attention!** The above is an awesome feature, but it is currently broken. So you should manage the certificates yourself. You can do it either with [Lego](https://github.com/micromdm/micromdm/wiki/Generating-LetsEncrypt-Certs-with-the-Lego-Client) or [certbot](https://github.com/micromdm/micromdm/wiki/Using-Certbot-with-MicroMDM).
+
+If you're running behind a firewall or don't want to bind with the default ports, you can pass a few extra flags, see `micromdm serve -h` for a full list of options for the `serve` command. 
 
 If everything went well, the binary should be running. You can go to `https://your-server-url/mdm/enroll` which will download an enrollment profile for your Mac. 
 
