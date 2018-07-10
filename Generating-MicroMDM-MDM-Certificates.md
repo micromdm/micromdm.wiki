@@ -67,7 +67,7 @@ Keep this file in your `mdm-certificates` folder to stay organized
 
 The following command will upload your push certificate to micromdm
 ```
-mdmctl mdmcert upload -cert mdm-certificates/MDM_\ Acme\,\ Inc._Certificate.pem --private-key mdm-certificates/PushCertificatePrivateKey.key -password=secret
+mdmctl mdmcert upload -cert mdm-certificates/MDM_\ Acme\,\ Inc._Certificate.pem -private-key mdm-certificates/PushCertificatePrivateKey.key -password=secret
 ```
 ## Download the DEP Token from MicroMDM
 
