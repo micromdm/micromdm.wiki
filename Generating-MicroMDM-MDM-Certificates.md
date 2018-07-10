@@ -66,9 +66,9 @@ Keep this file in your `mdm-certificates` folder to stay organized
 ## Upload the Push Certificate to MicroMDM
 
 The following command will upload your push certificate to micromdm
-
-	mdmctl mdmcert upload -cert mdm-certificates/MDM_\ Acme\,\ Inc._Certificate.pem -password=secret
-
+```
+	mdmctl mdmcert upload -cert mdm-certificates/MDM_\ Acme\,\ Inc._Certificate.pem --private-key mdm-certificates/PushCertificatePrivateKey.key -password=secret
+```
 ## Download the DEP Token from MicroMDM
 
 Now you need to download the DEP Public Key from MicroMDM, and use that key to register with [deploy.apple.com](http://deploy.apple.com/)
