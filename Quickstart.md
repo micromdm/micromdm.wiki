@@ -201,4 +201,8 @@ The simplest way to issue a push notification and force the device to check in i
 
 Example: `https://dev.micromdm.io/push/FA01680E-98CA-5557-8F59-7716ECFEE964`
 
-Like the command API you may need to authenticate.
+Like the command API you may need to 
+
+## Further Actions 
+
+[Adding Apple Push Certificates.](https://github.com/micromdm/micromdm/wiki/Generating-MicroMDM-MDM-Certificates)
