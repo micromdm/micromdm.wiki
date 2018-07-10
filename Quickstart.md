@@ -29,24 +29,10 @@ If you're using the `certhelper` tool to request a certificate through `mdmcert.
 1) Download the latest [binary](https://github.com/micromdm/micromdm/releases/latest) from the Releases page and copy it somewhere in your PATH. (usr/local/bin) for example. 
 2) Run the binary.
 
-For .p12 Push Certificates
 ```
 sudo micromdm serve \
-  -apns-cert /path/to/mdm_push_cert.p12 \
-  -apns-password=password_for_p12 \
   -server-url=https://my-server-url \
   -filerepo /path/to/pkg/folder
-
-```
-For .pem Push Certificates
-```
-sudo micromdm serve \
-  -apns-cert /path/to/mdm_push_cert.pem \
-  -apns-key /path/to/PushCertificatePrivateKey.key \
-  -apns-password=password_for_privatekey \
-  -server-url=https://my-server-url \
-  -filerepo /path/to/pkg/folder
-
 ```
 
 If the server URL is a internet routable IP address, micromdm will automatically bind to ports `443` and `80` and download a certificate from Let's Encrypt to use for HTTPS.
