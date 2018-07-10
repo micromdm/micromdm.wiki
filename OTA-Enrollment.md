@@ -2,7 +2,7 @@ MicroMDM supports a method of profile delivery to the device called [OTA or Over
 
 > iOS over-the-air enrollment and configuration provides an automated way to configure devices securely within the enterprise. This process provides IT with assurance that only trusted users are accessing corporate services and that their devices are properly configured to comply with established policies. Because configuration profiles can be both encrypted and locked, the settings cannot be removed, altered, or shared with others.
 
-Technically speaking the [OTA process is a 3-phase HTTP request process](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/iPhoneOTAConfiguration/OTASecurity/OTASecurity.html)) with its own separate SCEP certificate/enrollment step (which is separate from the MDM enrollment SCEP device identity certificate). OTA enrollment works for both macOS and iOS, despite the above blurb.
+Technically speaking the [OTA process is a 3-phase HTTP request process](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/iPhoneOTAConfiguration/OTASecurity/OTASecurity.html) with its own separate SCEP certificate/enrollment step (which is separate from the MDM enrollment SCEP device identity certificate). OTA enrollment works for both macOS and iOS, despite the above blurb.
 
 For MicroMDM the traditional way to get to the MDM enrollment profile is to visit the URL of a MicroMDM server here at:
 
