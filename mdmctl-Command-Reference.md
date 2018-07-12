@@ -263,7 +263,7 @@ FLAGS
 
 <a id="mdmctl-config"></a>
 ## config
-_\<description here\>_
+_Display or set configuration_
 
 <details>
 
