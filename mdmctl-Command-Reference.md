@@ -462,7 +462,7 @@ Use the push private key and the push cert you got from identity.apple.com in yo
 <!--###### mdmcert.download ######################################################### -->
 <a id="mdmctl-mdmcert.download"></a>
 ## mdmcert.download
-_\<description here\>_
+_Request new MDM Push Certificate from https://mdmcert.download_
 
 <details>
 
