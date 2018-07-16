@@ -44,7 +44,7 @@ If you're running behind a firewall or don't want to bind with the default ports
 If everything went well, the binary should be running. You can go to `https://your-server-url/mdm/enroll` which will download an enrollment profile for your Mac. 
 
 # Connecting mdmctl
-To setup mdmctl to connect to the micromdm server you need to set some configuration parameters (which save to `~/.micromdm/default.json`):
+To setup mdmctl to connect to the micromdm server you need to set some configuration parameters (which save to `~/.micromdm/servers.json`):
 
 ```
 mdmctl config set \
