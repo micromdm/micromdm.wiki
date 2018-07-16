@@ -48,6 +48,7 @@ To setup mdmctl to connect to the micromdm server you need to set some configura
 
 ```
 mdmctl config set \
+  -name production \
   -api-token MySecretAPIKey \
   -server-url https://my-server-url \
 ```
