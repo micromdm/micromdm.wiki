@@ -53,6 +53,12 @@ mdmctl config set \
   -server-url https://my-server-url \
 ```
 
+You'll also need to initially "select" this configuration by switching to it. THis is the mechanism by which you can multiple micromdm servers configured and you switch between them:
+
+```
+mdmctl config switch -name production
+```
+
 You'll also need to provide the `-api-key` switch with the same password to the `micromdm serve` command:
 
 ```
