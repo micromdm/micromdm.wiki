@@ -208,7 +208,7 @@ The simplest way to issue a push notification and force the device to check in i
 
 Example: `https://dev.micromdm.io/push/FA01680E-98CA-5557-8F59-7716ECFEE964`
 
-Like the command API you may need to 
+Like the command API you may need to specify HTTP Basic authentication credentials if you specified an API key with the `-api-key` parameter.  See command section above for more information.
 
 ## Further Actions 
 
