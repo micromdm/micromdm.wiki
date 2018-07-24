@@ -123,3 +123,17 @@ https://gist.github.com/opragel/12555098f5894267c3aba2a7c023a823
 
 * Press Command + Option + Control + T during Setup Assistant to open Terminal.
 * Press Command + Option + Control + C during Setup Assistant to open Console.
+
+# Check the Topic for APNS
+The topic in the cert is readable via 
+```
+cat mdm.cert.pem |openssl x509 -subject -noout
+```
+
+The output of that will look something like 
+```
+subject= /UID=com.apple.mgmt.External.foobar/CN=APSP:foobar/C=US
+```
+
+And that should match the `Topic` key in your MDM Enrollment profile. 
+
