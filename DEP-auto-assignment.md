@@ -18,7 +18,7 @@ This workflow continues to work fine. However it means that if you add new devic
 
 ## Auto-assignment
 
-Now MicroMDM supports automatically assigning new devices to the DEP profile itself. It does this by matching devices against an auto-assignment filter. Currently only one filter is supported — the `*` filter which matches any and all devices. The way we enable auto-assignment is associating a DEP profile UUID with the auto-assignment filter. By far the easiest way to do this is when you apply the DEP profile itself:
+Now MicroMDM supports automatically assigning **new** (and only new) devices to the DEP profile itself. It does this by matching devices against an auto-assignment filter. Currently only one filter is supported — the `*` filter which matches any and all devices. The way we enable auto-assignment is associating a DEP profile UUID with the auto-assignment filter. By far the easiest way to do this is when you apply the DEP profile itself:
 
 ```
 $ mdmctl apply dep-profiles -f /path/to/dep-profile.json -filter='*'
@@ -35,6 +35,10 @@ saved auto-assign filter '*' to DEP profile UUID 'E89A6389E5AAABCD8238072A0C76D3
 newly added DEP devices will be auto-assigned to the above profile UUID
 ```
 (*Note:* the default filter is the `*` filter here, unlike above, so you can omit this switch if you like.)
+
+### Only _newly assigned_ devices
+
+MicroMDM listens to the DEP "added" event for auto-assignment. This means that devices that are _added_ to the MicroMDM MDM instance in the ABM/ASM/DEP portal are auto-assigned. This is trigger by manually assigning devices in the portal or by having an an automatic MDM assignment in the portal (for e.g. new purchases incoming to your DEP account). Specifically MicroMDM does not, yet, support re-assigning any existing devices in your MicroMDM instance nor will it "back"-assign any other devices. Only newly _added_ devices.
 
 ## Listing and working with auto-assigner(s)
 
