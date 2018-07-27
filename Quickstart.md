@@ -213,3 +213,9 @@ Like the command API you may need to specify HTTP Basic authentication credentia
 ## Further Actions 
 
 [Adding Apple Push Certificates.](https://github.com/micromdm/micromdm/wiki/Generating-MicroMDM-MDM-Certificates)
+
+## Additional Information/Videos
+
+**Getting MicroMDM working and working with MicroMDM**
+
+[![Getting MicroMDM working and working with MicroMDM](http://img.youtube.com/vi/WGKT-PyHz6I/0.jpg)](http://www.youtube.com/watch?v=WGKT-PyHz6I)
