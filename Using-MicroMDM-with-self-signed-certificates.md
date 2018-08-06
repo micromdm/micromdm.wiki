@@ -25,12 +25,26 @@ In short this generates an X.509 key-pair using a 2048-bit RSA key, SHA-256 sign
 After this command has run successfully you should have two new files: a `server.key` and a `server.crt` file. These are the PEM-encoded private and public keys.
 
 ## Self certs and non-removable DEP profiles
-Should you attempt to test self signed certificates and DEP with a non-removable profile, you may end up in sadness with the following error:
+Should you attempt to test self signed certificates and DEP with a non-removable profile, you may end up with the following error:
 
 ```
-transport=http method=POST status=200 proto=HTTP/1.1 host=::1 user_agent=Go-http-client/1.1 path=/v1/devices/UUID/block
+mdmctl apply block -udid=4825064D-DE18-4426-AD0C-E49993A1786C
+
+transport=http method=POST status=200 proto=HTTP/1.1 host=::1 user_agent=Go-http-client/1.1 path=/v1/devices/4825064D-DE18-4426-AD0C-E49993A1786C/block
 ts="2018/08/06 16:00:06" caller="http: TLS handshake error from [::1" msg="]:57126: remote error: tls: bad certificate"
 ```
+
+While you may receive this error, if you use the API tools in this repo (or curl), you can still force the device to unenroll:
+```
+/tools/api/send_push_notification 4825064D-DE18-4426-AD0C-E49993A1786C
+
+transport=http method=GET status=200 proto=HTTP/2.0 host=::1 user_agent=curl/7.54.0 path=/push/4825064D-DE18-4426-AD0C-E49993A1786C
+transport=http method=PUT status=401 proto=HTTP/2.0 host=::1 user_agent="MDM-OSX/1.0 mdmclient/1090" path=/mdm/connect
+transport=http method=PUT status=200 proto=HTTP/2.0 host=::1 user_agent="MDM-OSX/1.0 mdmclient/1090" path=/mdm/checkin
+```
+
+Be sure to remove the block if you are testing:
+`mdmctl remove block -udid=4825064D-DE18-4426-AD0C-E49993A1786C`
 
 ## Local testing & DNS
 
