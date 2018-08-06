@@ -29,6 +29,12 @@ You can manually create a plist, or you can use the [`appmanifest`](https://gith
 ./appmanifest -url https://mdm.example.com/repo/pkgs/munkitools-2.7.0.2757.plist \
 	/path/to/signed/munkitools-2.7.0.2757.pkg > /path/to/pkgrepo/manifests/munkitools-2.7.0.2757.plist
 ```
+
+OR
+```bash
+./mdmctl apply app -pkg /path/to/signed/munkitools-2.7.0.2757.pkg > /path/to/pkgrepo/manifests/munkitools-2.7.0.2757.plist
+```
+
 {{< note title="Metadata" >}}
 The metadata portion of the plist seems to only matter for launchpad. It might be safe to omit it, but you can edit the plist and add it yourself as needed.
 The information supplied in the metadata section should be accurate, but if you don't include any items in the items array, or use a bad identifier it does not seem to matter.
