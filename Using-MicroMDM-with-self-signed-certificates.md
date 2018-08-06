@@ -24,6 +24,14 @@ In short this generates an X.509 key-pair using a 2048-bit RSA key, SHA-256 sign
 
 After this command has run successfully you should have two new files: a `server.key` and a `server.crt` file. These are the PEM-encoded private and public keys.
 
+## Self certs and non-removable DEP profiles
+Should you attempt to test self signed certificates and DEP with a non-removable profile, you may end up in sadness with the following error:
+
+```
+transport=http method=POST status=200 proto=HTTP/1.1 host=::1 user_agent=Go-http-client/1.1 path=/v1/devices/UUID/block
+ts="2018/08/06 16:00:06" caller="http: TLS handshake error from [::1" msg="]:57126: remote error: tls: bad certificate"
+```
+
 ## Local testing & DNS
 
 _Note_, for local testing you probably want to add the hostname to your hosts file if you don't have DNS configured:
