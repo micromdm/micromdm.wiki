@@ -32,6 +32,7 @@ If you're using the `certhelper` tool to request a certificate through `mdmcert.
 ```
 sudo micromdm serve \
   -server-url=https://my-server-url \
+  -api-key MySecretAPIKey \
   -filerepo /path/to/pkg/folder
 ```
 
