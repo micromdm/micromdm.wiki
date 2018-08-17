@@ -6,16 +6,18 @@ Contact Apple support: https://support.apple.com/en-us/HT208643
 
 # Sanity Check
 
-## Don't forget about the account and terms of service!
+## Apple system status
 
-If you're seeing Device Enrollment Protocol (DEP) or other Mobile Device Management (MDM) failures across the board and they don't seem to be immediately explainable, make sure to try logging into your DEP/ABM portal account and check if there are new terms of services that need to be accepted (https://support.apple.com/en-us/HT203063).
-
-The DEP API should throw this error if new terms of service need to be accepted: `T_C_NOT_SIGNED`
-
-Also, make sure that Apple isn't currently reporting issues with Apple Business Manager/Apple School Manager, Device Enrollment Program, iOS Device Activation (https://support.apple.com/en-us/ht201407), Volume Purchase Program, and APNs using the links below.
+Make sure that Apple isn't currently reporting issues with Apple Business Manager/Apple School Manager, Device Enrollment Program, iOS Device Activation (https://support.apple.com/en-us/ht201407), Volume Purchase Program, and APNs using the links below. Note that the statuses of some or all of these services are manually updated, so the status indicators are unlikely to be accurate.
 
 * ABM/ASM, DEP, iOS Activation, VPP: https://www.apple.com/support/systemstatus/
 * APNs, APNs Sandbox: https://developer.apple.com/system-status/
+
+## Don't forget about the DEP/ASM/ABM account and terms of service!
+
+If you're seeing Device Enrollment Protocol (DEP) or other Mobile Device Management (MDM) failures across the board and they don't seem to be immediately explainable, make sure to try logging into your DEP/ABM/ASM portal account and check if there are new terms of services that need to be accepted (https://support.apple.com/en-us/HT203063).
+
+The DEP API should throw this error if new terms of service need to be accepted: `T_C_NOT_SIGNED`
 
 ## Checking for or requesting a DEP profile on macOS
 
