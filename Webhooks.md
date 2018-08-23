@@ -31,10 +31,10 @@ The following MicroMDM Topics are exposed via the webhook functionality:
 
 | Topic                             | Payload                                  |
 |-----------------------------------|------------------------------------------|
-| [mdm.Authenticate](#Authenticate) | [checkin_event](#Checkin-Events)         |
-| [mdm.TokenUpdate](#Token-Update)  | [checkin_event](#Checkin-Events)         |
-| [mdm.CheckOut](#CheckOut)         | [checkin_event](#Checkin-Events)         |
-| [mdm.Connect](#Connect)           | [acknowledge_event](#Acknowledge-Events) |
+| [mdm.Authenticate](#authenticate) | [checkin_event](#checkin-events)         |
+| [mdm.TokenUpdate](#token-update)  | [checkin_event](#checkin-events)         |
+| [mdm.CheckOut](#checkout)         | [checkin_event](#checkin-events)         |
+| [mdm.Connect](#connect)           | [acknowledge_event](#acknowledge-events) |
 
 
 The following is an example of the json payload in the body of the request.
