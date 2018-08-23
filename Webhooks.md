@@ -174,3 +174,5 @@ def webhook():
 if __name__ == '__main__':
     app.run()
 ```
+
+For examples in more languages please see the [https://github.com/knightsc/micromdm-webhook-blueprints](micromdm-webhook-blueprints) project.
