@@ -32,7 +32,7 @@ transport=http method=POST status=200 proto=HTTP/1.1 host=::1 user_agent=Go-http
 ts="2018/08/06 16:00:06" caller="http: TLS handshake error from [::1" msg="]:57126: remote error: tls: bad certificate"
 ```
 
-While you may receive this error, if you use the API tools in this repo (or curl), you can still force the device to unenroll:
+Note this issue (#479) was fixed with PR #480. While you may receive this error, if you use the API tools in this repo (or curl), you can still force the device to unenroll:
 ```
 /tools/api/send_push_notification 4825064D-DE18-4426-AD0C-E49993A1786C
 
