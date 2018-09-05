@@ -47,11 +47,11 @@ Wrote DEP token JSON to: /path/to/stoken.json
 ## Firewall
 
 For MDM communication you need to open the following TCP ports
-80 Redirects to 443
-443 APN communication backup
-2195 messages to the APN
-2196 APN message feedback
-5223 APN communication
+- 80 Redirects to 443
+- 443 APN communication backup
+- 2195 messages to the APN
+- 2196 APN message feedback
+- 5223 APN communication
 
 ## Other resources
 
