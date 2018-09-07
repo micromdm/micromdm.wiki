@@ -156,7 +156,7 @@ After the MDM server has sent a command to the device, the device replies to the
 
 ## Example Code
 
-Creating a simple webhook listener is as simple as listening for the POST requests from MicroMDM. Below is an example of a python Flask server that just prints out all the messages it receives.
+Creating a simple webhook listener is as simple as listening for the POST requests from MicroMDM. Below is an example of a python [Flask](http://flask.pocoo.org/) server that just prints out all the messages it receives.
 
 ```python
 from flask import Flask, request, abort
