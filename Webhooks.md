@@ -165,7 +165,7 @@ app = Flask(__name__)
 
 @app.route('/webhook', methods=['POST'])
 def webhook():
-    print(request.json) # prints out the returned data
+    print(request.json)
 
 if __name__ == '__main__':
     app.run()
