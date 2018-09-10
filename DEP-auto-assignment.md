@@ -1,8 +1,8 @@
 Starting with v1.3.0 MicroMDM supports DEP auto-assignment.
 
-## Previously
+## Existing, alternate workflow
 
-Previously you had to place all of the serial numbers you wanted to assign to a DEP profile into the "devices" key of the DEP profile json file that was then uploaded to MicroMDM to be set on Apple's DEP servers:
+When not using this auto-assignment feature you need to place all of the serial numbers you want to assign to a DEP profile into the "devices" key of the DEP profile json file that is then uploaded to MicroMDM (which, in turn, assigns them on Apple's DEP servers):
 
 ```
 $ cat /path/to/dep-profile.json
