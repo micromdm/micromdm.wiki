@@ -33,7 +33,9 @@ If you're using the `certhelper` tool to request a certificate through `mdmcert.
 sudo micromdm serve \
   -server-url=https://my-server-url \
   -api-key MySecretAPIKey \
-  -filerepo /path/to/pkg/folder
+  -filerepo /path/to/pkg/folder \
+  -tls-cert /path/to/tls.crt \
+  -tls-key  /path/to/tls.key
 ```
 
 If the server URL is a internet routable IP address, micromdm will automatically bind to ports `443` and `80` and download a certificate from Let's Encrypt to use for HTTPS.
