@@ -42,8 +42,8 @@ If you generate a new blueprint template (`mdmctl apply blueprints -template`) y
   "user_uuids": [
     "60000000-faaa-4000-c111-000aaa00000"      <--- Admin Account User IDs
   ],
-  "skip_primary_setup_account_creation": false,
-  "set_primary_setup_account_as_regular_user": false,
+  "skip_primary_setup_account_creation": true,
+  "set_primary_setup_account_as_regular_user": true,
   "apply_at": [
     "Enroll"
   ]
@@ -51,3 +51,7 @@ If you generate a new blueprint template (`mdmctl apply blueprints -template`) y
 ```
 
 Create your blueprint file with the UUID and any other settings you want, then upload it to micromdm using `mdmctl apply blueprints -f /path/to/your/blueprint.json`
+
+The next step is that your DEP profile has to have `await_device_configured` set to `true`.
+
+It's worth noting that if you skip Primary user account creation, you must also set `set_primary_setup_account_as_regular_user` to `true`.
