@@ -8,7 +8,7 @@ What's worse is that due to the new [UDID-Certificate verification](https://gith
 
 That's right, the device will not automatically renew its certificate when it gets near to its expiration. The best you'll get on macOS is a system notification guiding the user to their certificate expiring.
 
-Apple does has [HT204836](https://support.apple.com/en-us/HT204836) which describes how to turn on auto-renewal for SCEP and ADCertificate, MDM, and OTA profile payloads. However, when this switch is turned on, and [MDM debugging is enabled](https://github.com/micromdm/micromdm/wiki/Troubleshooting-MDM#dep--mdm-debug-logging) you will see in the logs:
+Apple does have [HT204836](https://support.apple.com/en-us/HT204836) which describes how to turn on auto-renewal for SCEP and ADCertificate, MDM, and OTA profile payloads. However, when this switch is turned on, and [MDM debugging is enabled](https://github.com/micromdm/micromdm/wiki/Troubleshooting-MDM#dep--mdm-debug-logging) you will see in the logs:
 
 ```
 mdmclient: [com.apple.ManagedClient:CertRenewal] [0:MDMDaemon:CertRenewal] Excluding profile from auto renewal because it is an MDM profile (Enrollment Profile (com.github.micromdm.micromdm.enroll: [...]
@@ -38,7 +38,7 @@ There's a few options on the table. We've discussed a few them in [issue #557](h
 
 MDM enrollments support re-sending the enrollment profile to devices as long as a few details in the profile never change. You can't change the permissions to be more permissible, you can't change the enrollment URLs, and you can't change the MDM topic (the Push certificate identity). But if you don't change those attributes you can just send the MDM enrollment profile _over the MDM channel_ to the device and it will re-enroll itself. For MicroMDM this means just exporting the enrollment profile (visiting the enrollment URL `/mdm/enroll`) and sending it again using the API (possibly using the [API tools scripts](https://github.com/micromdm/micromdm/tree/master/tools/api)). Because the device re-enrolls itself it will get a new identity certificate with a new expiration date that is properly associated with its UDID.
 
-While not ideal this appears to be the only Apple-supported way to pre-emptive and without user interaction way to renew the device identity certificate.
+While not ideal this appears to be the only Apple-supported pre-emptive, automated (without user interaction) way to renew the device identity certificate.
 
 ### Development options
 
