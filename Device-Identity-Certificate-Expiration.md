@@ -40,6 +40,10 @@ MDM enrollments support re-sending the enrollment profile to devices as long as 
 
 While not ideal this appears to be the only Apple-supported pre-emptive, automated (without user interaction) way to renew the device identity certificate.
 
+Apple makes minimal mention of this mechanism in the [MDM spec](https://developer.apple.com/business/documentation/MDM-Protocol-Reference.pdf) in the "Best Practices" section under the "SSL Certificate Trust" header:
+
+> Your MDM server should replace the profile that contains the MDM payload well before any of the certificates in that profile expire.
+
 ### Development options
 
 We've also considered a few options in MicroMDM to mitigate this as mentioned in the above GH issue.
