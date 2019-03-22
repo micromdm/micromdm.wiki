@@ -53,6 +53,9 @@ For MDM communication you need to open the following TCP ports
 - 2196 APN message feedback
 - 5223 APN communication
 
+## For renewing your DEP Tokens
+https://github.com/micromdm/micromdm/wiki/Updating-and-Removing-DEP-Tokens
+
 ## Other resources
 
 The DEP API is documented by Apple [here](https://developer.apple.com/library/content/documentation/Miscellaneous/Reference/MobileDeviceManagementProtocolRef/4-Profile_Management/ProfileManagement.html#//apple_ref/doc/uid/TP40017387-CH7-SW68) and there are several DEP libraries: 
