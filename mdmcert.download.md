@@ -1,3 +1,5 @@
+## As of April 27 2019 the vendor certificate is expired. Please check in slack for updates before using this to request a new cert/renew. 
+
 **If you're using a recent MicroMDM build (as of May 2nd, 2018), there's now a newer, much easier process to follow. If you're using a MicroMDM 1.2.0 or earlier, or an earlier source version scroll down to the legacy `certhelper` section.**
 
 # Using the `mdmctl` method
