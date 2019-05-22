@@ -9,7 +9,7 @@ sudo micromdm serve \
   -server-url=https://my-server-url \
   -api-key MySecretAPIKey \
   -filerepo /path/to/pkg/folder \
-  -command-webhook-url https://my-webhook-server-url
+  -command-webhook-url https://my-webhook-server-url/webhook
 ```
 
 The `command-webhook-url` can be either a http or https url. Once configured, MicroMDM will send events to the URL specified.
