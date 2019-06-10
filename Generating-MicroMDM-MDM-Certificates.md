@@ -71,7 +71,7 @@ mdmctl mdmcert upload -cert mdm-certificates/MDM_\ Acme\,\ Inc._Certificate.pem 
 ```
 ## Download the DEP Token from MicroMDM
 
-Now you need to download the DEP Public Key from MicroMDM, and use that key to register with [deploy.apple.com](http://deploy.apple.com/)
+Now you need to download the DEP Public Key from MicroMDM, and use that key to register with [deploy.apple.com](http://deploy.apple.com/) (or Apple Business Manager, or Apple School Manager).
 
 ```
 mdmctl get dep-tokens -export-public-key mdm-certificates/DEPPublicKey.key
@@ -81,11 +81,11 @@ mdmctl get dep-tokens -export-public-key mdm-certificates/DEPPublicKey.key
 
 This downloaded the **DEPPublicKey.key** to `mdm-certificates` folder
 
-## Register with Deploy.apple.com
+## Register with Deploy.apple.com (or ABM, or ASM)
 
 Now that you have the public key of your mdm server, you can now talk to Apple Push Network services.
 
-Log into [deploy.apple.com](http://deploy.apple.com/) or [school.apple.com](http://school.apple.com/)
+Log into [deploy.apple.com](http://deploy.apple.com/) or [business.apple.com](https://business.apple.com/) or [school.apple.com](http://school.apple.com/)
 
 Click on **Device Enrollment Program** and **Manage Servers** and **Add MDM Server.**
 
