@@ -76,8 +76,12 @@ A challenge password []:
 ```
 
 ## Create the plist for identity.apple.com
+### Using mdmctl
 - Run `mdmctl mdmcert vendor -sign -cert=./mdm-certificates/mdm.cer -password=PASSWORDGOESHERE`
  - This will create a plist file: `PushCertificateRequest.plist`, using the password and also signing the request with our MDM private key.
+### Using an alternative method
+Placeholder
+### Submit plist to Apple
 - Log into identity.apple.com with your Apple ID.
  - **This is the most important part. If you use another Apple ID or create another certificate entry on this page, you will get a new APNs topic, which will break _every_ Apple device in your MDM.**
 - Under the service `Mobile Device Management`, there should be a `Renew` button. Click on it.
