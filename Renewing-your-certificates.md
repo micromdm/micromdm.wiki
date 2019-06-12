@@ -2,6 +2,7 @@
 
 ## Using mdmctl
 - run `mdmctl mdmcert vendor -password=PASSWORDHERE -country=yourcountry -email=youremail` to create a new csr and key
+- This will create a new VendorPrivateKey.key file and VendorCertificateRequest.csr file in the mdm-certificates folder
 
 ## Using openssl alternative
 This is useful if for example, you want to re-use your original private keys.
