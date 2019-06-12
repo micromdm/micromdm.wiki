@@ -4,6 +4,7 @@
 - run `mdmctl mdmcert vendor -password=PASSWORDHERE -country=yourcountry -email=youremail` to create a new csr and key
 
 ## Using openssl alternative
+This is useful if for example, you want to re-use your original private keys.
 - Create a new CSR with your current private key
  - Do not use a challenge password
  - `openssl req -new -key ./mdm-certificates/VendorPrivateKey.key -out ./mdm-certificates/VendorCertificateRequest.csr`
@@ -44,6 +45,7 @@ A challenge password []:
 - This will create a new `PushCertificatePrivateKey.key` file and `PushCertificateRequest.csr` file in the `mdm-certificates` folder
 
 ## Using openssl alternative
+This is useful if for example, you want to re-use your original private keys.
 - Create a new CSR with your current private key.
  - Do not use a challenge password
  - `openssl req -new -key ./mdm-certificates/PushCertificatePrivateKey.key -out ./mdm-certificates/PushCertificateRequest.csr`
