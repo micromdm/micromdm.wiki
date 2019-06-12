@@ -1,8 +1,12 @@
 # Updating MDM CSR
+
+## Using mdmctl
+- run `mdmctl mdmcert vendor -password=PASSWORDHERE -country=yourcountry -email=youremail` to create a new csr and key
+
+## Using openssl alternative
 - Create a new CSR with your current private key
  - Do not use a challenge password
  - `openssl req -new -key ./mdm-certificates/VendorPrivateKey.key -out ./mdm-certificates/VendorCertificateRequest.csr`
- - Alternatively just run `mdmctl mdmcert vendor -password=PASSWORDHERE -country=yourcountry -email=youremail` to create a new csr and key
 ```
 openssl req -new -key ./mdm-certificates/VendorPrivateKey.key -out ./mdm-certificates/VendorCertificateRequest.csr
 
@@ -27,6 +31,7 @@ to be sent with your certificate request
 A challenge password []:
 ```
 
+## Apple Developer Site
 - Login to [Apple Developer Site](https://developer.apple.com) with your Apple ID
 - Go to `Certificates, Identifiers & Profiles` and click on the `+` button for Certificates.
 - Under `Services` select `MDM CSR` and hit the `Continue` button
@@ -34,11 +39,15 @@ A challenge password []:
 - Override the `mdm.cer` file in the `mdm-certificates` root folder
 
 # Renewing APNs signing certificate
+## Using mdmctl
+- run `mdmctl mdmcert push -password=PASSWORDGOESHERE -country=yourcountry -email=youremail` to create a new csr and key
+- This will create a new `PushCertificatePrivateKey.key` file and `PushCertificateRequest.csr` file in the `mdm-certificates` folder
+
+## Using openssl alternative
 - Create a new CSR with your current private key.
  - Do not use a challenge password
  - `openssl req -new -key ./mdm-certificates/PushCertificatePrivateKey.key -out ./mdm-certificates/PushCertificateRequest.csr`
-- Alternatively just run `mdmctl mdmcert push -password=PASSWORDGOESHERE -country=yourcountry -email=youremail` to create a new csr and key
- - This will create a new `PushCertificatePrivateKey.key` file and `PushCertificateRequest.csr` file in the `mdm-certificates` folder
+
 ```
 openssl req -new -key ./mdm-certificates/PushCertificatePrivateKey.key -out ./mdm-certificates/PushCertificateRequest.csr
 
@@ -62,6 +71,8 @@ Please enter the following 'extra' attributes
 to be sent with your certificate request
 A challenge password []:
 ```
+
+## Create the plist for identity.apple.com
 - Run `mdmctl mdmcert vendor -sign -cert=./mdm-certificates/mdm.cer -password=PASSWORDGOESHERE`
  - This will create a plist file: `PushCertificateRequest.plist`, using the password and also signing the request with our MDM private key.
 - Log into identity.apple.com with your Apple ID.
