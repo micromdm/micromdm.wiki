@@ -1,5 +1,3 @@
 [**Home**](https://github.com/micromdm/micromdm/wiki/)  
-[**Webhooks**](https://github.com/micromdm/micromdm/wiki/Webhooks)  
 [**Troubleshooting MDM**](https://github.com/micromdm/micromdm/wiki/Troubleshooting-MDM)  
-[**Renewing MDM certificates**](https://github.com/micromdm/micromdm/wiki/Renewing-MDM-certificates)
 [**Community Links**](https://github.com/micromdm/micromdm/wiki/Links)  
