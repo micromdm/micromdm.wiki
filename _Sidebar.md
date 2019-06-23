@@ -1,6 +1,4 @@
 [**Home**](https://github.com/micromdm/micromdm/wiki/)  
-[**Quickstart**](https://github.com/micromdm/micromdm/wiki/Quickstart)  
-[**Connect to DEP**](https://github.com/micromdm/micromdm/wiki/Connect-MicroMDM-with-DEP)  
 [**Webhooks**](https://github.com/micromdm/micromdm/wiki/Webhooks)  
 [**Troubleshooting MDM**](https://github.com/micromdm/micromdm/wiki/Troubleshooting-MDM)  
 [**Renewing MDM certificates**](https://github.com/micromdm/micromdm/wiki/Renewing-MDM-certificates)
