@@ -11,8 +11,9 @@ A quick guide to get MicroMDM up and running.
 - [Enrolling Devices](https://github.com/micromdm/micromdm/blob/master/docs/user-guide/enrolling-devices.md)  
 Describes customizing the enrollment profile and the options available to get the profile installed on a device. Covers DEP provisioning as well as manual profile installs. 
 
-- [API and Webhooks](https://github.com/micromdm/micromdm/blob/master/docs/user-guide/api-and-webhooks.md) . 
-A high level overview of the API used for scheduling device actions and processing the responses.
+- [API and Webhooks](https://github.com/micromdm/micromdm/blob/master/docs/user-guide/api-and-webhooks.md)   
+High level overview of the API used for scheduling device actions and processing the responses.
+
 
 ## Wiki
 This Wiki is open for editing if you find anything wrong please feel free to change.
