@@ -6,7 +6,7 @@ This Wiki is open for editing if you find anything wrong please feel free to cha
 
 ## Getting Started
 
-Make sure to check the quickstart in the sidebar for instructions to get MicroMDM to an experimental stage.  
+A [user guide](https://github.com/micromdm/micromdm/tree/master/docs/user-guide) is being developed in the repo. Make sure to start by reading the introduction and quickstart pages. 
 
 
 
