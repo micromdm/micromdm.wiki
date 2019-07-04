@@ -137,7 +137,15 @@ The output of that will look something like
 subject= /UID=com.apple.mgmt.External.foobar/CN=APSP:foobar/C=US
 ```
 
-And that should match the `Topic` key in your MDM Enrollment profile. If they do not match, delete the enrollment profile on the server and re-generate it. You will need to re-sign the profile, example here: [Sign the enrollment profile with Hancock](https://github.com/micromdm/micromdm/wiki/Sign-the-enrollment-profile-with-Hancock).
+You are only interested in the UID value of the output: `com.apple.mgmt.External.foobar`. 
+
+Which needs to match the `Topic` key in your MDM Enrollment profile:
+```
+<key>Topic</key>
+<string>com.apple.mgmt.External.foobar</string>
+```
+
+If they do not match, delete the enrollment profile on the server and re-generate it. You will need to re-sign the profile, example here: [Sign the enrollment profile with Hancock](https://github.com/micromdm/micromdm/wiki/Sign-the-enrollment-profile-with-Hancock).
 
 _Delete the profile:_
 ```
@@ -148,5 +156,4 @@ _Re-generate the profile:_
 ```
 curl https://mmdm.example.org/mdm/enroll
 ```
-
 
