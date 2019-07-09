@@ -160,12 +160,15 @@ Creating a simple webhook listener is as simple as listening for the POST reques
 
 ```python
 from flask import Flask, request, abort
+import base64
 
 app = Flask(__name__)
 
 @app.route('/webhook', methods=['POST'])
 def webhook():
-    print(request.json)
+    raw_payload = request.json['acknowledge_event']['raw_payload']
+    payload = base64.b64decode(raw_payload)
+    print(payload)
     return ''
 
 if __name__ == '__main__':
