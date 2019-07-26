@@ -19,6 +19,37 @@ If you're seeing Device Enrollment Protocol (DEP) or other Mobile Device Managem
 
 The DEP API should throw this error if new terms of service need to be accepted: `T_C_NOT_SIGNED`
 
+# Check the Topic for APNS
+The topic in the cert is readable via 
+```
+cat mdm.cert.pem |openssl x509 -subject -noout
+```
+
+The output of that will look something like 
+```
+subject= /UID=com.apple.mgmt.External.foobar/CN=APSP:foobar/C=US
+```
+
+You are only interested in the UID value of the output: `com.apple.mgmt.External.foobar`. 
+
+Which needs to match the `Topic` key in your MDM Enrollment profile:
+```
+<key>Topic</key>
+<string>com.apple.mgmt.External.foobar</string>
+```
+
+If they do not match, delete the enrollment profile on the server and re-generate it. You will need to re-sign the profile, example here: [Sign the enrollment profile with Hancock](https://github.com/micromdm/micromdm/wiki/Sign-the-enrollment-profile-with-Hancock).
+
+_Delete the profile:_
+```
+mdmctl delete profiles -id com.github.micromdm.micromdm.enroll
+```
+
+_Re-generate the profile:_
+```
+curl https://mmdm.example.org/mdm/enroll
+```
+
 ## Checking for or requesting a DEP profile on macOS
 
 Request a DEP profile for a macOS device in 10.13 and above:
@@ -125,35 +156,3 @@ https://gist.github.com/opragel/12555098f5894267c3aba2a7c023a823
 
 * Press Command + Option + Control + T during Setup Assistant to open Terminal.
 * Press Command + Option + Control + C during Setup Assistant to open Console.
-
-# Check the Topic for APNS
-The topic in the cert is readable via 
-```
-cat mdm.cert.pem |openssl x509 -subject -noout
-```
-
-The output of that will look something like 
-```
-subject= /UID=com.apple.mgmt.External.foobar/CN=APSP:foobar/C=US
-```
-
-You are only interested in the UID value of the output: `com.apple.mgmt.External.foobar`. 
-
-Which needs to match the `Topic` key in your MDM Enrollment profile:
-```
-<key>Topic</key>
-<string>com.apple.mgmt.External.foobar</string>
-```
-
-If they do not match, delete the enrollment profile on the server and re-generate it. You will need to re-sign the profile, example here: [Sign the enrollment profile with Hancock](https://github.com/micromdm/micromdm/wiki/Sign-the-enrollment-profile-with-Hancock).
-
-_Delete the profile:_
-```
-mdmctl delete profiles -id com.github.micromdm.micromdm.enroll
-```
-
-_Re-generate the profile:_
-```
-curl https://mmdm.example.org/mdm/enroll
-```
-
