@@ -23,5 +23,5 @@ mdmctl apply profiles -f /path/to/enroll.mobileconfig
 You can also sign the profile this way:
 
 ```
-usr/bin/security cms -S -N 'Your KeyChain Cert' -i profile.mobileconfig -o signed.mobileconfig
+/usr/bin/security cms -S -N 'Your KeyChain Cert' -i profile.mobileconfig -o signed.mobileconfig
 ```
