@@ -133,7 +133,7 @@ Identifier             Length
 com.example.MyProfile  874
 ```
 ## Applications
-MDM is capable of installing [distribution style pkgs](https://github.com/micromdm/micromdm/wiki/distributing-packages-with-InstallApplication) if they are signed. MicroMDM attempts to make this option simple for the user. the `mdmctl` command can sign and upload a pkg file to the MicroMDM server's filerepo directory.
+MDM is capable of installing [distribution style pkgs](https://github.com/micromdm/micromdm/wiki/distributing-packages-with-InstallApplication) if they are signed. MicroMDM attempts to make this option simple for the user. the `mdmctl` command can sign and upload a pkg file to the MicroMDM server's filerepo directory (Default is: `/usr/local/bin/mdm`).
 
 Assuming you have a a developer certificate to sign the pkg in the keychain(or if the package is already signed), here is how you'd import munkitools:
 ```
