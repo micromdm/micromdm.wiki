@@ -1,5 +1,3 @@
-# mdmcert.download
-
 [mdmcert.download](https://mdmcert.download/) is a site to be able to quickly and freely obtain Apple MDM push certificates for _legally recognized businesses, institutions, and organizations_. See the [mdmcert.download](https://mdmcert.download/) website for more information and to sign up.
 
 ## Using `mdmctl` to get a certificate:
