@@ -1,4 +1,4 @@
-Due to a current issue (#546), MicroMDM is able to store as many DEP tokens as possible BUT only uses the first loaded, even if expired.
+Due to issue [#546](https://github.com/micromdm/micromdm/issues/546), MicroMDM is able to store as many DEP tokens as possible BUT only uses the first loaded, even if expired.
 
 ## Updating and Downloading the new DEP Token
 
