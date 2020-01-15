@@ -8,7 +8,7 @@ What's worse is that due to the new [UDID-Certificate verification](https://gith
 
 That's right, the device will not automatically renew its certificate when it gets near to its expiration. The best you'll get on macOS is a system notification guiding the user to their certificate expiring.
 
-Apple does have [HT204836](https://support.apple.com/en-us/HT204836) which describes how to turn on auto-renewal for SCEP and ADCertificate, MDM, and OTA profile payloads. However, when this switch is turned on, and [MDM debugging is enabled](https://github.com/micromdm/micromdm/wiki/Troubleshooting-MDM#dep--mdm-debug-logging) you will see in the logs:
+Apple does have [HT204836](https://support.apple.com/en-us/HT204836) which describes how to turn on auto-renewal for ADCertificate (but not SCEP, MDM, or OTA profile payloads). Indeed, when this switch is turned on, and [MDM debugging is enabled](https://github.com/micromdm/micromdm/wiki/Troubleshooting-MDM#dep--mdm-debug-logging) you will see in the logs:
 
 ```
 mdmclient: [com.apple.ManagedClient:CertRenewal] [0:MDMDaemon:CertRenewal] Excluding profile from auto renewal because it is an MDM profile (Enrollment Profile (com.github.micromdm.micromdm.enroll: [...]
