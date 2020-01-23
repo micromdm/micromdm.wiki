@@ -1,6 +1,6 @@
 By default MicroMDM's SCEP server issues certificates with a 1-year expiry. On a macOS MDM enrollment this means that at around 14 days before the [device identity certificate](https://micromdm.io/blog/certificates/) is expired the end-user will get system notifications about an expiring certificate and be guided to renew it.
 
-Unfortunately **Apple has no way to automatically renew** the MDM SCEP certificate. Apple has [some documentation on enabling automatic SCEP profile renewal](https://support.apple.com/en-us/HT204836) but in our testing it explicitly does not work with MDM payloads (despite the documentation to the contrary).
+Unfortunately **Apple has no way to automatically renew** the MDM SCEP certificate. Apple has [some documentation on enabling automatic SCEP profile renewal](https://support.apple.com/en-us/HT204836) but in our testing it explicitly does not work with MDM payloads.
 
 What's worse is that due to the new [UDID-Certificate verification](https://github.com/micromdm/micromdm/issues/358) feature if a user decides to follow the prompts and update their certificate they will **lose the ability to communicate with the MDM server**. This is because MicroMDM will reject their identity certificate on the grounds that it does not match their UDID when they enrolled.
 
