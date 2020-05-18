@@ -4,6 +4,7 @@ Trigger a push notification manually. This endpoint is mainly used for debugging
 
 ### **GET** - /push/{{device-udid}}
 <details>
+
 #### CURL
 
 ```sh
@@ -21,6 +22,7 @@ curl -X GET "https://dev.micromdm.io/push/<device-udid>" \
 # MDM Commands
 ## DeviceInformation
 <details>
+
 ### **POST** - /v1/commands
 
 #### CURL
@@ -67,6 +69,7 @@ curl -X POST "https://dev.micromdm.io/v1/commands" \
 
 ## InstallApplication
 <details>
+
 ### **POST** - /v1/commands
 
 #### CURL
