@@ -38,7 +38,7 @@ newly added DEP devices will be auto-assigned to the above profile UUID
 
 ### Only _newly assigned_ devices
 
-MicroMDM listens to the DEP "added" event for auto-assignment. This means that devices that are _added_ to the MicroMDM MDM instance in the ABM/ASM/DEP portal are auto-assigned. This is trigger by manually assigning devices in the portal or by having an an automatic MDM assignment in the portal (for e.g. new purchases incoming to your DEP account). Specifically MicroMDM does not, yet, support re-assigning any existing devices in your MicroMDM instance nor will it "back"-assign any other devices. Only newly _added_ devices.
+MicroMDM listens to the DEP "added" event for auto-assignment. This means that devices that are _added_ to the MicroMDM MDM instance in the ABM/ASM/DEP portal are auto-assigned. This is triggered by manually assigning devices in the portal or by having an an automatic MDM assignment in the portal (for e.g. new purchases incoming to your DEP account). Specifically MicroMDM does not, yet, support re-assigning any existing devices in your MicroMDM instance nor will it "back"-assign any other devices. Only newly _added_ devices.
 
 ## Listing and working with auto-assigner(s)
 
