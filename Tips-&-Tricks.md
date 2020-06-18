@@ -27,3 +27,8 @@ Do a lot of testing? Need to very quickly reset device enrollments but keep the 
 ```
 boltcopy -b mdm.Devices -b mdm.DeviceIdx -b mdm.PushInfo micromdm.db micromdm.nodevices.db
 ```
+
+## Remove the entire command queue:
+```
+boltcopy -b mdm.DeviceCommands micromdm.db micromdm-fresh.db
+```
