@@ -17,7 +17,7 @@ Due to issue [#546](https://github.com/micromdm/micromdm/issues/546), MicroMDM i
 7. On the CK Keys, press SHIFT+D to delete all of the CK entries.
 8. Press `q` or `ESC` to exit BoltBrowser.
 9. Start the MicroMDM service.
-10. Using `mdmctl`, upload the new DEP Token: `/path/to/mdmctl apply dep-token -f /path/to/new/token.p7m`
+10. Using `mdmctl`, upload the new DEP Token: `/path/to/mdmctl apply dep-tokens -import /path/to/new/token.p7m`
 
 _In some cases you may need to restart the MicroMDM service after uploading a new DEP Token_
 
