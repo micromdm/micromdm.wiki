@@ -17,6 +17,6 @@ Prerequisites: Follow the MicroMDM Quickstart Guide until you see the section he
 
 4. Run `./mdmctl mdmcert vendor -password=$YOUR_PASSWORD -country=US -email=$YOUR_EMAIL`. This will generate `mdm-certificates/mdm-certificates/VendorPrivateKey.key`, among other files.
 
-5. Run `mdmcert upload -cert ~/micromdm/push_cert_key.p12 -private-key mdm-certificates/VendorPrivateKey.key -password $password`. `$password` here is the password you created in step #3. 
+5. Run `./mdmctl mdmcert upload -cert ~/micromdm/push_cert_key.p12 -private-key mdm-certificates/VendorPrivateKey.key -password $password`. `$password` here is the password you created in step #3. 
 
 6. ```curl -u "micromdm:$YOUR_MICROMDM_API_PASSWORD" "https://$SERVER_URL/push/$UUID"``` should now succeed :) 
