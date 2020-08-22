@@ -1,7 +1,8 @@
 **WARNING**
 
 **Do NOT use this certificate for anything other than testing or development. You will have trouble renewing it when it expires.**
-**For development environments, this is a quick option to get a valid APNS cert. **
+
+**For development environments, this is a quick option to get a valid APNS cert.**
 
 **/WARNING**
 
