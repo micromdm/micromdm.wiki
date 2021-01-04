@@ -38,6 +38,7 @@ Once you created the file, you need to move it to `/etc/systemd/system/micromdm.
 sudo mv micromdm.service /etc/systemd/system/micromdm.service
 sudo systemctl start micromdm.service
 sudo systemctl status micromdm.service
+sudo systemctl enable micromdm.service
 ```
 
 If your `ExecStart` line is all correct you should see the service running. 
