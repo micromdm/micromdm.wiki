@@ -14,7 +14,7 @@ Prerequisites: Follow the MicroMDM Quickstart Guide until you see the section he
 
 3. Quit Server.app and export the APNS certificate private key from Keychain Access in .p12 format. Keychain Access will prompt you to set a password on the key. Set the password to something secure and remember it. You will use it in step #5.
 
-![](https://imgur.com/a/dlcdbfR)
+![](https://imgur.com/Wjg7kTZ)
 
 **Note: The certificate looks like APSP:uuid and has a UserID of com.apple.mgmt.XServer:uuid**.
 
