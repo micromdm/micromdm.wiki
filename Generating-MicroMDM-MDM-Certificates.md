@@ -74,12 +74,12 @@ mdmctl mdmcert upload -cert mdm-certificates/MDM_\ Acme\,\ Inc._Certificate.pem 
 Now you need to download the DEP Public Key from MicroMDM, and use that key to register with [deploy.apple.com](http://deploy.apple.com/) (or Apple Business Manager, or Apple School Manager).
 
 ```
-mdmctl get dep-tokens -export-public-key mdm-certificates/DEPPublicKey.key
+mdmctl get dep-tokens -export-public-key mdm-certificates/DEPPublicKey.pem
 ```
 
 >Note: The name of the public key (in this case DEPPublicKey) is arbitrary.  You can name it what ever you like.
 
-This downloaded the **DEPPublicKey.key** to `mdm-certificates` folder
+This downloaded the **DEPPublicKey.pem** to `mdm-certificates` folder
 
 ## Register with Deploy.apple.com (or ABM, or ASM)
 
