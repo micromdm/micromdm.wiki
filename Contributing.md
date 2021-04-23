@@ -36,6 +36,7 @@ git clone https://github.com/google/protobuf && cd protobuf
 Update protoc Go bindings via:
 ```
 go get -u github.com/golang/protobuf/{proto,protoc-gen-go}
+go get -u github.com/gogo/protobuf/protoc-gen-gofast
 ```
 
 (Above borrowed from [go-kit](https://raw.githubusercontent.com/go-kit/kit/master/examples/addsvc/pb/compile.sh))
