@@ -21,3 +21,9 @@ https://github.com/joncrain/mr-micromdm
 * boltcopy (see [Tips & Tricks](https://github.com/micromdm/micromdm/wiki/Tips-&-Tricks))  
 https://github.com/jessepeterson/boltcopy
 
+## Demo/Sandbox setups
+
+> Note: For exploration, basic development only. Don't use in production
+* mdmsandbox:
+https://github.com/discentem/mdmsandboxhttps://github.com/discentem/mdmsandbox
+
