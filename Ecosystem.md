@@ -10,6 +10,7 @@ Tools which facilitate the sending of MDM commands and coordinate responses.
 
 * MDMDirector  
 https://github.com/mdmdirector/mdmdirector
+* https://github.com/tomaswallentinus/mdm
 
 ## Integrations
 
@@ -18,6 +19,7 @@ Tools which integrate or coordinate with other management tools.
 * mr-micromdm:  
 https://github.com/joncrain/mr-micromdm
 
+
 ## BoltDB Database
 
 * boltcopy (see [Tips & Tricks](https://github.com/micromdm/micromdm/wiki/Tips-&-Tricks))  
@@ -25,7 +27,6 @@ https://github.com/jessepeterson/boltcopy
 
 ## Demo/Sandbox setups
 
-> Note: For exploration, basic development only. Don't use in production
-* mdmsandbox:
+* mdmsandbox (Note: For exploration, basic development only. Don't use in production)  
 https://github.com/discentem/mdmsandbox
 
