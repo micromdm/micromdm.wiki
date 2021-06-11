@@ -25,5 +25,5 @@ https://github.com/jessepeterson/boltcopy
 
 > Note: For exploration, basic development only. Don't use in production
 * mdmsandbox:
-https://github.com/discentem/mdmsandboxhttps://github.com/discentem/mdmsandbox
+https://github.com/discentem/mdmsandbox
 
