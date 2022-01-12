@@ -1,8 +1,8 @@
-[mdmcert.download](https://linkify.me/cGUXKzI) is a site to be able to quickly and freely obtain Apple MDM push certificates for _legally recognized businesses, institutions, and organizations_. See the [mdmcert.download](https://linkify.me/cGUXKzI) website for more information and to sign up.
+[mdmcert.download](https://mdmcert.download/) is a site to be able to quickly and freely obtain Apple MDM push certificates for _legally recognized businesses, institutions, and organizations_. See the [mdmcert.download](https://mdmcert.download/) website for more information and to sign up.
 
 ## Using `mdmctl` to get a certificate:
 
-Follow the [mdmcert.download instructions](https://linkify.me/cGUXKzI) until you reach step #4 (using your open source MDM software, in this case MicroMDM). Basically sign up and verify your email.
+Follow the [mdmcert.download instructions](https://mdmcert.download/instructions) until you reach step #4 (using your open source MDM software, in this case MicroMDM). Basically sign up and verify your email.
 
 Then, create a new request with `mdmctl`:
 
