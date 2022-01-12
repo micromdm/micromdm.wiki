@@ -5,7 +5,7 @@ MicroMDM maintains an up to date [User Guide](https://github.com/micromdm/microm
 - [Introduction](https://github.com/micromdm/micromdm/blob/master/docs/user-guide/introduction.md)  
 Requirements and other information you should know before using MicroMDM.
 
-- [Quickstart](https://linkify.me/JrMCr3V)  
+- [Quickstart](https://github.com/micromdm/micromdm/blob/master/docs/user-guide/quickstart.md)  
 A quick guide to get MicroMDM up and running. 
 
 - [Enrolling Devices](https://github.com/micromdm/micromdm/blob/master/docs/user-guide/enrolling-devices.md)  
