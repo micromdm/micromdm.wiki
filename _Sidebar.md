@@ -5,6 +5,4 @@
 [**Forcing unenroll**](https://github.com/micromdm/micromdm/wiki/Terminating-a-Management-Relationship-with-a-device-block)   
 [**Running as a systemd**](https://github.com/micromdm/micromdm/wiki/Using-MicroMDM-with-systemd)  
 [**Webhook Server**](https://github.com/micromdm/micromdm/wiki/Webhooks)  
-[**Community Links**](https://github.com/micromdm/micromdm/wiki/Links)  
-[**Using MicroMDM with self signed certificates**](https://github.com/micromdm/micromdm/wiki/Using-MicroMDM-with-self-signed-certificates)  
-
+[**Community Links**](https://github.com/micromdm/micromdm/wiki/Links)
