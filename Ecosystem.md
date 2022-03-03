@@ -13,6 +13,8 @@ https://github.com/mdmdirector/mdmdirector
 * https://github.com/tomaswallentinus/mdm
 * MunkiMDM - Flask app for connecting Munki and MicroMDM for API calls based on Munki's manifests, conditionals, etc. Install MDM profiles or VPP apps  
 https://github.com/munkimdm/munkimdm
+* DEPTool: This Django project provides a custom webapp interface to microMDM service  
+https://github.com/trekkim/DEPTool/
 
 ## Integrations
 
