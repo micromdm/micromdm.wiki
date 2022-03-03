@@ -22,10 +22,11 @@ Tools which integrate or coordinate with other management tools.
 https://github.com/joncrain/mr-micromdm
 
 
-## BoltDB Database
+## Tools
 
 * boltcopy (see [Tips & Tricks](https://github.com/micromdm/micromdm/wiki/Tips-&-Tricks))  
 https://github.com/jessepeterson/boltcopy
+* [mdmpasswd](https://github.com/jessepeterson/mdmpasswd)
 
 ## Demo/Sandbox setups
 
