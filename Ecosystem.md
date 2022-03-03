@@ -26,7 +26,7 @@ https://github.com/joncrain/mr-micromdm
 
 * boltcopy (see [Tips & Tricks](https://github.com/micromdm/micromdm/wiki/Tips-&-Tricks))  
 https://github.com/jessepeterson/boltcopy
-* [mdmpasswd](https://github.com/jessepeterson/mdmpasswd)
+* [mdmpasswd](https://github.com/jessepeterson/mdmpasswd): Apple MDM AccountConfiguration password generator
 
 ## Demo/Sandbox setups
 
