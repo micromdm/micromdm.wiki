@@ -1,12 +1,8 @@
-**WARNING**
+> :warning: **Do NOT use this certificate for anything other than sort lived testing or development environments.**
 
-**Do NOT use this certificate for anything other than testing or development. You will have trouble renewing it when it expires.**
+## Prerequisites
 
-**For development environments, this is a quick option to get a valid APNS cert.**
-
-**/WARNING**
-
-Prerequisites: Follow the MicroMDM Quickstart Guide until you see the section heading **Configure an APNS certificate** and then continue here:
+Follow the MicroMDM Quickstart Guide until you see the section heading **Configure an APNS certificate** and then continue here:
 
 1. Install macOS Server from the Mac App Store. Costs $20. 
 
