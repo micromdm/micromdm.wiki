@@ -12,6 +12,8 @@ Follow the MicroMDM Quickstart Guide until you see the section heading **Configu
 
 **Note: The certificate looks like APSP:uuid and has a UserID of com.apple.mgmt.XServer:uuid**.
 
+## Process
+
 4. Run `./mdmctl mdmcert vendor -password=$YOUR_PASSWORD -country=US -email=$YOUR_EMAIL`. This will generate `mdm-certificates/mdm-certificates/VendorPrivateKey.key`, among other files.
 
 5. Run `./mdmctl mdmcert upload -cert ~/micromdm/push_cert_key.p12 -private-key mdm-certificates/VendorPrivateKey.key -password $password`. `$password` here is the password you created in step #3. 
