@@ -1,4 +1,4 @@
-> :warning: **Do NOT use this certificate for anything other than sort lived testing or development environments.**
+> :warning: **Do NOT use this certificate for anything other than short lived testing or development environments.**
 
 ## Prerequisites
 
