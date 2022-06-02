@@ -1,5 +1,5 @@
 # Contributing
-For now, reference the contributing [README](https://github.com/micromdm/micromdm/blob/master/CONTRIBUTING.md).
+For now, reference the contributing [README](https://github.com/micromdm/micromdm/blob/main/CONTRIBUTING.md).
 
 # Troubleshooting
 This section will assist in troubleshooting issues that arise with your environment or Go tooling in the course of building micromdm.
