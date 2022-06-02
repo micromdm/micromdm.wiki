@@ -1,1 +1,1 @@
-MicroMDM's Quickstart documentation has moved [here](https://github.com/micromdm/micromdm/blob/master/docs/user-guide/quickstart.md). Also see the [main wiki](https://github.com/micromdm/micromdm/wiki).
+MicroMDM's Quickstart documentation has moved [here](https://github.com/micromdm/micromdm/blob/main/docs/user-guide/quickstart.md). Also see the [main wiki](https://github.com/micromdm/micromdm/wiki).
