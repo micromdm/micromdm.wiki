@@ -29,6 +29,8 @@ https://github.com/joncrain/mr-micromdm
 * boltcopy (see [Tips & Tricks](https://github.com/micromdm/micromdm/wiki/Tips-&-Tricks))  
 https://github.com/jessepeterson/boltcopy
 * [mdmpasswd](https://github.com/jessepeterson/mdmpasswd): Apple MDM AccountConfiguration password generator
+* MDS:  
+https://twocanoes.com/products/mac/mac-deploy-stick/
 
 ## Demo/Sandbox setups
 
