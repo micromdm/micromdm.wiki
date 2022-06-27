@@ -87,3 +87,11 @@ Need to force a DEP sync for testing the auto-assign (or any other DEP operation
 ```
 $ curl -v -u micromdm:$APIKEY -X POST https://mdm.example.org/v1/dep/syncnow
 ```
+
+## Reassignment Oddities
+
+There appears to be some oddities when assigning device serials from one MDM server to another in the ABM/ASM/DEP portal. When re-assigning a serial number it appears that instead of generating an "added" event (which MicroMDM will use to auto-assign serial numbers) Apple instead generates a "modified" event — _even if that MDM server has never seen the device before_. Because these are "modified" events the auto-assigner won't work on those serials. This appears to be some issue with the ABM/ASM/DEP portal.
+
+As a workaround it's been discovered that if you add a step in between your assignment on the Apple portal you can get it to successfully generate your "added" events for auto-assignment. This involves either unassigning the serial numbers from DEP or re-assigning your serial numbers to another MDM server before then finally reassigning to your MicroMDM server to get them to be "added" devices.
+
+Possible related issues:  [#472](https://github.com/micromdm/micromdm/issues/472), [#814](https://github.com/micromdm/micromdm/issues/814), [#829](https://github.com/micromdm/micromdm/issues/829) 
