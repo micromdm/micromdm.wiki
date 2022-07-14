@@ -72,13 +72,13 @@ sudo journalctl -u micromdm.service -f
 
 Not all Linuxes and Unixoids use Systemd as init System. If you are not sure wich init is using your OS, you can try:
 
-init --version
+`init --version`
 
 Unfortunately, it is too much init-systems, but apart from systemd, SysV is another beloved init system.
 
 SysV is very simple, and i think an example is enought to understand how to install micromdm as a service mit SysV.
 
-1. Make a script to start in the folder for services:
+1. Make a script to start in the folder **init.d** for services:
 
 `vim /etc/init.d/micromdm.sh`
 
@@ -101,7 +101,7 @@ micromdm serve \
          -tls-key /etc/ssl/private/myserver.mdm.com.pem
 ```
 
-Normaly, files in /etc/init.d/ must have the rights 755. After is needed to run:
+Normaly, files in **/etc/init.d/** must have the rights **755**. After is needed to run:
 
 2. Run the commands:
 
@@ -111,9 +111,9 @@ and
 
 `update-rc.d micromdm.sh enable`
 
-Now is running your micromdm as service with sysv
+Now is running your micromdm as service with sysv!
 
-References:
+# References:
 - https://askubuntu.com/questions/299371/correct-way-to-install-a-custom-upstart-service
 - https://www.devuan.org/os/init-freedom
 - https://www.linuxquestions.org/questions/linux-software-2/devuan-ascii-service-s-won%27t-start-4175637647/
