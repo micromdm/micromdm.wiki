@@ -1,3 +1,5 @@
+# Using MicroMDM with systemd
+
 When you're just starting to use micromdm on a server, you might run 
 ```
 micromdm serve -server-url=https://mdm.acme.co
@@ -65,3 +67,53 @@ sudo systemctl restart micromdm.service
 ```
 sudo journalctl -u micromdm.service -f
 ```
+
+# Using MicroMDM with SysV for another systems
+
+Not all Linuxes and Unixoids use Systemd as init System. If you are not sure wich init is using your OS, you can try:
+
+init --version
+
+Unfortunately, it is too much init-systems, but apart from systemd, SysV is another beloved init system.
+
+SysV is very simple, and i think an example is enought to understand how to install micromdm as a service mit SysV.
+
+1. Make a script to start in the folder for services:
+
+`vim /etc/init.d/micromdm.sh`
+
+```
+#!/bin/bash
+### BEGIN INIT INFO
+# Provides:          MyScript
+# Required-Start:
+# Required-Stop:
+# Default-Start:     2 3 4 5
+# Default-Stop:      1 0 6
+# Short-Description: ...
+# Description: ...
+### END INIT INFO
+micromdm serve \
+         -server-url=https://myserver.mdm.com \
+         -api-key my_secret_key \
+         -filerepo /var/www/micromdm/filerepo \
+         -tls-cert /etc/ssl/certs/myserver.mdm.com.pem \
+         -tls-key /etc/ssl/private/myserver.mdm.com.pem
+```
+
+Normaly, files in /etc/init.d/ must have the rights 755. After is needed to run:
+
+2. Run the commands:
+
+`update-rc.d micromdm.sh defaults`
+
+and
+
+`update-rc.d micromdm.sh enable`
+
+Now is running your micromdm as service with sysv
+
+References:
+- https://askubuntu.com/questions/299371/correct-way-to-install-a-custom-upstart-service
+- https://www.devuan.org/os/init-freedom
+- https://www.linuxquestions.org/questions/linux-software-2/devuan-ascii-service-s-won%27t-start-4175637647/
