@@ -1,5 +1,7 @@
 Due to issue [#546](https://github.com/micromdm/micromdm/issues/546), MicroMDM is able to store as many DEP tokens as possible BUT only uses the first loaded, even if expired.
 
+DEP tokens expire after a year, so they must be rotated at least once a year. Additionally, if the account used to create the DEP token has its password reset, the token will be invalidated. See [here](https://grahamrpugh.com/2019/12/20/asm-abm-appleid-password-change-causes-bad-times.html) for more details.
+
 ## Updating and Downloading the new DEP Token
 
 1. Log in to either [Apple School Manager](https://school.apple.com) or [Apple Business Manager](https://business.apple.com)
