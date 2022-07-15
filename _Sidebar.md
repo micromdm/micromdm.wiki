@@ -4,5 +4,5 @@
 [**Renewing an Enrollment**](https://github.com/micromdm/micromdm/wiki/Device-Identity-Certificate-Expiration)   
 [**Forcing unenroll**](https://github.com/micromdm/micromdm/wiki/Terminating-a-Management-Relationship-with-a-device-block)        
 [**Webhook Server**](https://github.com/micromdm/micromdm/wiki/Webhooks)  
-[**Webhook Server**](https://github.com/micromdm/micromdm/wiki/Webhooks)  
+[**Running MicroMDM as a Service**](https://github.com/micromdm/micromdm/wiki/Running-MicroMDM-as-a-Service)  
 [**Community Links**](https://github.com/micromdm/micromdm/wiki/Links)
