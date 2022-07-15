@@ -93,12 +93,13 @@ SysV is very simple, and i think an example is enought to understand how to inst
 # Short-Description: ...
 # Description: ...
 ### END INIT INFO
+PATH=/usr/local/sbin/micromdm/
 micromdm serve \
          -server-url=https://myserver.mdm.com \
          -api-key my_secret_key \
          -filerepo /var/www/micromdm/filerepo \
          -tls-cert /etc/ssl/certs/myserver.mdm.com.pem \
-         -tls-key /etc/ssl/private/myserver.mdm.com.pem
+         -tls-key /etc/ssl/private/myserver.mdm.com.pem &
 ```
 
 Normaly, files in **/etc/init.d/** must have the rights **755**. After is needed to run:
