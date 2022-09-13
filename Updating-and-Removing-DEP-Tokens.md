@@ -1,4 +1,4 @@
-Update: the issue [#546](https://github.com/micromdm/micromdm/issues/546) referenced in the following text was marked as [completed](https://github.com/micromdm/micromdm/issues?q=is%3Aissue+is%3Aclosed+archived%3Afalse+reason%3Acompleted) in https://github.com/micromdm/micromdm/pull/633[on 6 Jan 2020](https://github.com/micromdm/micromdm/issues/546#event-2925622958). 
+Update: the issue [#546](https://github.com/micromdm/micromdm/issues/546) referenced in the following text was marked as [completed](https://github.com/micromdm/micromdm/issues?q=is%3Aissue+is%3Aclosed+archived%3Afalse+reason%3Acompleted) in https://github.com/micromdm/micromdm/pull/633 [on 6 Jan 2020](https://github.com/micromdm/micromdm/issues/546#event-2925622958). 
 
 The following text's purpose is to document the process before that fix, in case you run a very outdated version of MicroMDM.
 
