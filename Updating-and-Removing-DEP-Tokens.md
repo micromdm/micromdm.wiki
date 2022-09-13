@@ -1,3 +1,9 @@
+Update: the issue [#546](https://github.com/micromdm/micromdm/issues/546) referenced in the following text was marked as [completed](https://github.com/micromdm/micromdm/issues?q=is%3Aissue+is%3Aclosed+archived%3Afalse+reason%3Acompleted) in https://github.com/micromdm/micromdm/pull/633[on 6 Jan 2020](https://github.com/micromdm/micromdm/issues/546#event-2925622958). 
+
+The following text's purpose is to document the process before that fix, in case you run a very outdated version of MicroMDM.
+
+There is no need to follow this if you are on version 1.7.1 or higher.
+
 Due to issue [#546](https://github.com/micromdm/micromdm/issues/546), MicroMDM is able to store as many DEP tokens as possible BUT only uses the first loaded, even if expired.
 
 DEP tokens expire after a year, so they must be rotated at least once a year. Additionally, if the account used to create the DEP token has its password reset, the token will be invalidated. See [here](https://grahamrpugh.com/2019/12/20/asm-abm-appleid-password-change-causes-bad-times.html) for more details.
