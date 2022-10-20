@@ -47,7 +47,7 @@ mdmctl delete profiles -id com.github.micromdm.micromdm.enroll
 
 _Re-generate the profile:_
 ```
-curl https://mmdm.example.org/mdm/enroll
+curl https://mdm.example.org/mdm/enroll
 ```
 
 ## Checking for or requesting a DEP profile on macOS
