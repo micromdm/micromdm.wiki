@@ -36,4 +36,5 @@ https://twocanoes.com/products/mac/mac-deploy-stick/
 
 * mdmsandbox (Note: For exploration, basic development only. Don't use in production)  
 https://github.com/discentem/mdmsandbox
-
+* nanomdmsandbox (see also [the MDOYVR22 talk](https://www.youtube.com/watch?v=yoFZXsCEvUc))  
+https://github.com/discentem/nanomdmsandbox
