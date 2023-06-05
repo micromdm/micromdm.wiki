@@ -77,6 +77,17 @@ ssl_certificate_key /etc/letsencrypt/privkey.pem;
 
 Don't forget the forwad slash `/` at the end of `http://mdm.acme.co/`.
 
+## The enrollment endpoint
+
+You should change your enrollment endpoint in `enroll.mobileconfig` by following this [doc](https://github.com/micromdm/micromdm/blob/v1.11.0/docs/user-guide/enrolling-devices.md#a-custom-enrollment-endpoint).
+
+```xml
+        <key>CheckInURL</key>
+        <string>https://mdm.example.org/micromdm/checkin</string>
+        <key>ServerURL</key>
+        <string>https://mdm.example.org/micromdm/connect</string>
+```
+
 Reference
 
 https://timleland.com/how-to-run-a-linux-program-on-startup/
