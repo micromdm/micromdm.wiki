@@ -80,8 +80,13 @@ Don't forget the forwad slash `/` at the end of `http://mdm.acme.co/`.
 Reference
 
 https://timleland.com/how-to-run-a-linux-program-on-startup/
+
 https://askubuntu.com/questions/864722/where-is-journalctl-data-stored
+
 https://unix.stackexchange.com/questions/225401/how-to-see-full-log-from-systemctl-status-service
+
 https://www.freedesktop.org/software/systemd/man/journald.conf.html#
+
 https://serverfault.com/questions/413397/how-to-set-environment-variable-in-systemd-service/910655#910655
+
 https://github.com/micromdm/micromdm/wiki/Running-MicroMDM-as-a-Service
