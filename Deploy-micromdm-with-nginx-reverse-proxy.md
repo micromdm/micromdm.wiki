@@ -79,7 +79,7 @@ Don't forget the forwad slash `/` at the end of `http://mdm.acme.co/`.
 
 ## The enrollment endpoint
 
-You should change your enrollment endpoint in `enroll.mobileconfig` by following this [doc](https://github.com/micromdm/micromdm/blob/v1.11.0/docs/user-guide/enrolling-devices.md#a-custom-enrollment-endpoint).
+You should change your enrollment endpoint in `enroll.mobileconfig` as `MICROMDM_SERVER_URL` by following this [doc](https://github.com/micromdm/micromdm/blob/v1.11.0/docs/user-guide/enrolling-devices.md#a-custom-enrollment-endpoint).
 
 ```xml
         <key>CheckInURL</key>
