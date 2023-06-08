@@ -90,6 +90,8 @@ You should change your enrollment endpoint in `enroll.mobileconfig` as `MICROMDM
 
 Reference
 
+http://nginx.org/en/docs/http/ngx_http_core_module.html#location
+
 https://timleland.com/how-to-run-a-linux-program-on-startup/
 
 https://askubuntu.com/questions/864722/where-is-journalctl-data-stored
