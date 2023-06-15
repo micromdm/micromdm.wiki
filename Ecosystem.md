@@ -23,6 +23,8 @@ Tools which integrate or coordinate with other management tools.
 * mr-micromdm:  
 https://github.com/joncrain/mr-micromdm
 
+* dep-webview-oidc - A Go library and server for authenticating enrollments with an OpenID Connect provider. Also supports MicroMDM's dynamic SCEP challenges  
+https://github.com/korylprince/dep-webview-oidc
 
 ## Tools
 
