@@ -15,6 +15,8 @@ https://github.com/mdmdirector/mdmdirector
 https://github.com/munkimdm/munkimdm
 * DEPTool: This Django project provides a custom webapp interface to microMDM service  
 https://github.com/trekkim/MDMTools - latest version
+* [NanoCMD](https://github.com/micromdm/nanocmd): NanoCMD is a Go library and server for Apple MDM command workflows
+
 
 ## Integrations
 
@@ -25,6 +27,15 @@ https://github.com/joncrain/mr-micromdm
 
 * dep-webview-oidc - A Go library and server for authenticating enrollments with an OpenID Connect provider. Also supports MicroMDM's dynamic SCEP challenges  
 https://github.com/korylprince/dep-webview-oidc
+
+## NanoMDM
+
+NanoMDM projects — most of which can be used with either NanoMDM or MicroMDM
+
+* [NanoMDM](https://github.com/micromdm/nanomdm) — NanoMDM is a minimalist Apple MDM server heavily inspired by MicroMDM
+* [NanoDEP](https://github.com/micromdm/nanodep) — NanoDEP is a set of tools and a Go library powering them for communicating with Apple's Device Enrollment Program (DEP) API servers. Works with MicroMDM and NanoMDM (or any MDM server).
+* [NanoCMD](https://github.com/micromdm/nanocmd) — NanoCMD is a Go library and server for Apple MDM command workflows. Works with MicroMDM and NanoMDM.
+* [KMFDDM](https://github.com/jessepeterson/kmfddm) — KMFDDM is an Apple Declarative Device Management (DDM) server. It works together with NanoMDM. Works with MicroMDM and NanoMDM.
 
 ## Tools
 
@@ -40,3 +51,5 @@ https://twocanoes.com/products/mac/mac-deploy-stick/
 https://github.com/discentem/mdmsandbox
 * nanomdmsandbox (see also [the MDOYVR22 talk](https://www.youtube.com/watch?v=yoFZXsCEvUc))  
 https://github.com/discentem/nanomdmsandbox
+* [ddm_infra](https://github.com/macadmins/ddm_infra): Example Repo for setting up a nanoMDM + kmfddm server.
+  * [ddm_examples](https://github.com/macadmins/ddm_examples): Examples of DDM on macOS for use with kmfddm
