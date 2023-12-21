@@ -53,3 +53,4 @@ https://github.com/discentem/mdmsandbox
 https://github.com/discentem/nanomdmsandbox
 * [ddm_infra](https://github.com/macadmins/ddm_infra): Example Repo for setting up a nanoMDM + kmfddm server.
   * [ddm_examples](https://github.com/macadmins/ddm_examples): Examples of DDM on macOS for use with kmfddm
+* [nanostarter](https://github.com/sheshenia/nanostarter): UI helper tool for Nanomdm quickstart with SCEP server and Ngrok
