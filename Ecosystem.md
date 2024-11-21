@@ -16,7 +16,7 @@ https://github.com/munkimdm/munkimdm
 * DEPTool: This Django project provides a custom webapp interface to microMDM service  
 https://github.com/trekkim/MDMTools - latest version
 * [NanoCMD](https://github.com/micromdm/nanocmd): NanoCMD is a Go library and server for Apple MDM command workflows
-
+* [Xavier](https://github.com/jefferyabbott/Xavier): Xavier is an open source project that provides a backend and frontend for open source MDM servers.
 
 ## Integrations
 
