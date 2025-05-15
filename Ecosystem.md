@@ -13,6 +13,8 @@ https://github.com/mdmdirector/mdmdirector
 * https://github.com/tomaswallentinus/mdm
 * MunkiMDM - Flask app for connecting Munki and MicroMDM for API calls based on Munki's manifests, conditionals, etc. Install MDM profiles or VPP apps  
 https://github.com/munkimdm/munkimdm
+* micromdm_munki - bash script to manage micromdm using munki.
+https://github.com/islamadel/micromdm_munki
 * DEPTool: This Django project provides a custom webapp interface to microMDM service  
 https://github.com/trekkim/MDMTools - latest version
 * [NanoCMD](https://github.com/micromdm/nanocmd): NanoCMD is a Go library and server for Apple MDM command workflows
