@@ -46,6 +46,8 @@ https://github.com/jessepeterson/boltcopy
 * [mdmpasswd](https://github.com/jessepeterson/mdmpasswd): Apple MDM AccountConfiguration password generator
 * MDS:  
 https://twocanoes.com/products/mac/mac-deploy-stick/
+* [nanohubctl](https://github.com/macadmins/nanohubctl): Helper binary for working with kmfddm endpoints
+* [nanohub-cli](https://github.com/part1cleth1ef/nanohub-cli): Helper tool for interacting with NanoHUB
 
 ## Demo/Sandbox setups
 
