@@ -19,6 +19,7 @@ https://github.com/islamadel/micromdm_munki
 https://github.com/trekkim/MDMTools - latest version
 * [NanoCMD](https://github.com/micromdm/nanocmd): NanoCMD is a Go library and server for Apple MDM command workflows
 * [Xavier](https://github.com/jefferyabbott/Xavier): Xavier is an open source project that provides a backend and frontend for open source MDM servers.
+* [NanoHUB MDM Dashboard](https://github.com/kozistan/nanohub-mdm-dashboard): Web-based frontend and Flask backend for managing Apple devices.
 
 ## Integrations
 
